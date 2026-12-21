@@ -22,8 +22,40 @@ Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco. As con
 
 **Versão do PEC:** o mapa e as consultas acompanham o **PEC 6.0.2** (versão 6.0 do e-SUS Prontuário Clínico). Quem ainda está na 5.6.1 encontra a versão anterior na release [v2.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v2.0.0), e quem está na 5.5.28 encontra a [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0). O que mudou no banco desde a 5.6.1 está em [`docs/novidades-pec-6.0.2.md`](docs/novidades-pec-6.0.2.md).
 
+## Exemplo em 5 minutos: quem aparece na busca ativa?
+
+Duas pessoas fictícias estão vinculadas à mesma equipe. A tem um procedimento de rastreamento registrado na janela considerada; B não tem. Quem aparece na lista de busca ativa em 30/04/2026?
+
+A [consulta SQL completa](sql/busca_ativa/02_mulheres_de_25_a_64_anos_sem_rastreamento_do_colo_do_utero.sql) monta os conjuntos `vinc` (pessoas vinculadas) e `feito` (pessoas com registro no período). Com a saída reduzida ao nome para ilustrar, a regra final é:
+
+```sql
+SELECT v.no_cidadao
+FROM vinc v
+WHERE NOT EXISTS (SELECT 1 FROM feito f WHERE f.co_cidadao = v.co_cidadao)
+ORDER BY v.microarea NULLS LAST, v.no_cidadao;
+```
+
+Com Python 3.12 e Node.js 22 ou 24 (com npm), rode na raiz do repositório:
+
+```sh
+python3 tests/pglite/prepare.py
+npm ci --prefix tests/pglite --ignore-scripts --no-audit --no-fund
+node tests/pglite/fixtures.mjs
+```
+
+No Windows, se `python3` não existir, use `py -3.12` na primeira linha. O npm baixa a dependência; a consulta roda no PGlite em memória, sem credenciais e sem conexão com o PEC. Os cinco minutos são uma estimativa com os pré-requisitos instalados.
+
+**Resultado esperado:** uma linha, `Pessoa fictícia B`, na coluna `no_cidadao`. O [teste](tests/pglite/fixtures.mjs) confere esse valor. No terminal, a primeira confirmação é:
+
+```text
+OK 1. C7 controle: HPV molecular entre 36 e 60 meses retém somente a pessoa não atendida.
+```
+
+O exemplo verifica uma regra do catálogo com dados inventados. Não mede cobertura real nem reproduz sozinho o cálculo oficial do indicador.
+
 ## Sumário
 
+- [Exemplo em 5 minutos](#exemplo-em-5-minutos-quem-aparece-na-busca-ativa)
 - [O que você encontra aqui](#o-que-você-encontra-aqui)
 - [As consultas](#as-consultas)
 - [O mapa do banco](#o-mapa-do-banco)
