@@ -29,14 +29,31 @@ vinc AS (
            OR (lower(v.no_sexo_cidadao) LIKE 'm%' AND lower(v.tp_identidade_genero_cidadao) ~ 'homem.*trans'))
     ORDER BY v.co_cidadao, v.dt_ultima_atualizacao_cidadao DESC NULLS LAST
 ),
-mapa_doc AS (             -- fallback por CNS/CPF somente quando o registro do DW não tem co_cidadao
+ods_chaves AS (           -- base inteira antes do recorte de equipe/idade/sexo: detecta CPF/CNS duplicados globalmente
+    SELECT co_cidadao,
+           nullif(regexp_replace(coalesce(nu_cpf_cidadao, ''), '\D', '', 'g'), '') AS cpf,
+           nullif(regexp_replace(coalesce(nu_cns_cidadao, ''), '\D', '', 'g'), '') AS cns
+    FROM tb_ods_cidadaos_vinculados
+    WHERE co_cidadao IS NOT NULL
+),
+cpf_unico AS (
+    SELECT cpf, min(co_cidadao) AS co_cidadao FROM ods_chaves WHERE cpf IS NOT NULL GROUP BY cpf HAVING count(DISTINCT co_cidadao) = 1
+),
+cns_unico AS (
+    SELECT cns, min(co_cidadao) AS co_cidadao FROM ods_chaves WHERE cns IS NOT NULL GROUP BY cns HAVING count(DISTINCT co_cidadao) = 1
+),
+mapa_doc AS (             -- fallback por CNS/CPF somente se co_cidadao IS NULL e o documento é único na ODS inteira
     SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
-    FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cns IS NOT NULL AND f.nu_cns = v.cns
+    FROM tb_fat_cidadao_pec f
+    JOIN cns_unico u ON f.co_cidadao IS NULL AND f.nu_cns = u.cns
+    JOIN vinc v ON v.co_cidadao = u.co_cidadao
     UNION
     SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
-    FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+    FROM tb_fat_cidadao_pec f
+    JOIN cpf_unico u ON f.co_cidadao IS NULL AND f.nu_cpf_cidadao = u.cpf
+    JOIN vinc v ON v.co_cidadao = u.co_cidadao
 ),
-mapa AS (                 -- identidade inequívoca: co_cidadao prevalece; fallback documental só sem conflito
+mapa AS (                 -- identidade inequívoca: co_cidadao prevalece; fallback documental só sem conflito global ou cruzado
     SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
     FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao = v.co_cidadao
     UNION

@@ -39,10 +39,32 @@ vinc AS (                 -- equipe e microárea do vínculo atual (sem vínculo
     FROM tb_ods_cidadaos_vinculados WHERE co_cidadao IN (SELECT co_cidadao FROM benef)
     ORDER BY co_cidadao, dt_ultima_atualizacao_cidadao DESC NULLS LAST
 ),
+doc_chaves AS (           -- base inteira de tb_cidadao: detecta CPF/CNS duplicados antes do recorte PBF
+    SELECT co_seq_cidadao AS co_cidadao,
+           nullif(regexp_replace(coalesce(nu_cpf, ''), '\D', '', 'g'), '') AS cpf,
+           nullif(regexp_replace(coalesce(nu_cns, ''), '\D', '', 'g'), '') AS cns
+    FROM tb_cidadao
+),
+cpf_unico AS (
+    SELECT cpf, min(co_cidadao) AS co_cidadao FROM doc_chaves WHERE cpf IS NOT NULL GROUP BY cpf HAVING count(DISTINCT co_cidadao) = 1
+),
+cns_unico AS (
+    SELECT cns, min(co_cidadao) AS co_cidadao FROM doc_chaves WHERE cns IS NOT NULL GROUP BY cns HAVING count(DISTINCT co_cidadao) = 1
+),
+mapa_doc AS (
+    SELECT f.co_seq_fat_cidadao_pec AS id, b.co_cidadao
+    FROM tb_fat_cidadao_pec f
+    JOIN cns_unico u ON f.co_cidadao IS NULL AND f.nu_cns = u.cns
+    JOIN benef b ON b.co_cidadao = u.co_cidadao
+    UNION
+    SELECT f.co_seq_fat_cidadao_pec AS id, b.co_cidadao
+    FROM tb_fat_cidadao_pec f
+    JOIN cpf_unico u ON f.co_cidadao IS NULL AND f.nu_cpf_cidadao = u.cpf
+    JOIN benef b ON b.co_cidadao = u.co_cidadao
+),
 mapa AS (
     SELECT f.co_seq_fat_cidadao_pec AS id, b.co_cidadao FROM tb_fat_cidadao_pec f JOIN benef b ON f.co_cidadao = b.co_cidadao
-    UNION SELECT f.co_seq_fat_cidadao_pec, b.co_cidadao FROM tb_fat_cidadao_pec f JOIN benef b ON b.cns IS NOT NULL AND f.nu_cns = b.cns
-    UNION SELECT f.co_seq_fat_cidadao_pec, b.co_cidadao FROM tb_fat_cidadao_pec f JOIN benef b ON b.cpf IS NOT NULL AND f.nu_cpf_cidadao = b.cpf
+    UNION SELECT id, min(co_cidadao) AS co_cidadao FROM mapa_doc GROUP BY id HAVING count(DISTINCT co_cidadao) = 1
 ),
 atd AS (                  -- atendimentos de médico/enfermeiro desde 294 dias antes do fim (alcança a DUM da gestação atual)
     SELECT m.co_cidadao, a.co_dim_tempo,

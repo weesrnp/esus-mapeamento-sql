@@ -73,8 +73,8 @@ Resumo das notas oficiais publicadas em 17/12/2026 (`Versoes/versao_6_0`):
 ## Como foi conferido
 
 1. O esquema completo (`schema/schema.json` e `schema/tables/`) foi extraído em modo somente leitura de um PostgreSQL 9.6 atualizado com o instalador oficial da **6.0.2** (`e-SUS-APS-PEC-6.0.2-Linux64.jar`, Java 17).
-2. As 41 entradas de `sql/` (39 consultas analíticas e 2 scripts DDL) passaram pelo `scripts/validate_sql.py` (`EXPLAIN`) no PostgreSQL 9.6 da 6.0.2 com 0 falhas.
-3. Todas as 39 consultas analíticas e os 2 scripts DDL também foram executados em PostgreSQL sintético (PGlite) sobre o esquema 6.0.2, junto de 8 casos de regressão cobrindo vínculo ambíguo no C7, vacinação nominal (D1/D2/D3), duplicidade de CPF no C5 nominal e agregação diária de peso/altura no C3, C4 e C5.
+2. Os **41 arquivos** de `sql/` passaram pelo `scripts/validate_sql.py` no PostgreSQL 9.6 da 6.0.2 com 0 falhas: **39 consultas `SELECT`** e os `SELECT`s das **2 views** de staging (`modelagem_dw/04`) via `EXPLAIN`, mais a **1 função PL/pgSQL** (`cadastro_e_territorio/04`) classificada como DDL.
+3. Na suíte versionada [`tests/pglite/`](../tests/pglite), as 39 consultas analíticas e os 2 scripts DDL foram executados em PostgreSQL sintético (PGlite 0.6.3) sobre o esquema 6.0.2, junto de **17 cenários de regressão** cobrindo vínculo ambíguo no mesmo recorte e entre equipes (C3, C4, C5 e C7), vacinação consolidada entre múltiplos registros DW (`imunizacao/02` e `03`), duplicidade de CPF no C5 nominal (`CONFLITO` + `INDETERMINADO`) e agregação diária de peso/altura (C3, C4 e C5).
 4. `scripts/audit_publicacao.py` e a suíte `tests/test_e2e.py` rodaram com 0 achados e 0 falhas.
 
 Nota sobre LEDI: a documentação oficial publicada em `integracao.esusaps.bridge.ufsc.tech` permanece na versão LEDI `8.7.5` (compatível com PEC 5.6.2 ou superior); este mapa acompanha o esquema real da instalação 6.0.2, sem prometer equivalência oficial à apuração do SIAPS.

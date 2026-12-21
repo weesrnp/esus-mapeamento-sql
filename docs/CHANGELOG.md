@@ -1,5 +1,19 @@
 # Histórico de alterações
 
+## 2026-12-20 — correções de ambiguidade e vacinação (v3.0.1)
+
+Correções pontuais após validação independente da tag `v3.0.0` (15 cenários sintéticos + PostgreSQL 9.6.24).
+
+### Consultas
+- **Unicidade global no fallback documental (`mapa`):** em todas as 15 consultas com CTE `mapa` (C7 `busca_ativa/02`, M-CHAT `busca_ativa/09`, Bolsa Família `busca_ativa/10` a `13`, `cadastro_e_territorio/01` e `07`, C3 `01`, `10`, `11`, C4 `05`, vínculo `09`, C5 `13` e painel `14`), a verificação de CPF/CNS duplicado agora ocorre sobre a base inteira (`tb_ods_cidadaos_vinculados` ou `tb_cidadao` no PBF) **antes** do recorte por INE, idade ou sexo. Fato órfão (`co_cidadao IS NULL`) com documento duplicado entre equipes nunca é atribuído.
+- **C5 nominal (`indicadores_cofinanciamento/12`):** em conflito de CPF (mais de um `co_cidadao` na ODS), as práticas `(A)` a `(D)` e contagens retornam `INDETERMINADO (conflito de CPF)` sem misturar evidências de pessoas diferentes; no caso único, o fallback de CNS também valida unicidade global na ODS.
+- **C3 nominal (`indicadores_cofinanciamento/10`):** alinhado à versão por equipe (`11`): peso e altura agregados por dia, PA por dias distintos e CID-10 `Z37`/`Z38` no puerpério.
+- **Vacinação (`imunizacao/02` e `03`):** deduplicação por `co_cidadao` (registro ativo com maior `co_seq_fat_cidadao_pec`) e consolidação das doses de todos os registros DW ligados ao mesmo `co_cidadao`; `imunizacao/02` passa a verificar doses por `sg_dose_imunobiologico` (`D1`/`D2`/`D3`, e `D1`/`D2` para Pneumo 10) em vez do id da dimensão. Cabeçalho de `imunizacao/03` atualizado deixando explícito que é consulta parcial (sem intervalos mínimos, 2ª dose de tríplice viral ou reforço de VIP aos 15 meses).
+
+### Testes e documentação
+- Bateria sintética PGlite versionada em [`tests/pglite/`](../tests/pglite) (`prepare.py`, `check.mjs`, `fixtures.mjs` com 17 cenários de regressão).
+- Contagem de validação detalhada com precisão: **39 consultas SELECT + 2 views de staging (`EXPLAIN` nos SELECTs) + 1 função PL/pgSQL (DDL) = 41 arquivos**.
+
 ## 2026-12-20 — PEC 6.0.2 (v3.0.0)
 
 O mapa e as consultas passam a acompanhar o PEC **6.0.2** (versão 6.0 do e-SUS Prontuário Clínico). As versões anteriores seguem disponíveis nas releases v2.0.0 (PEC 5.6.1) e v1.0.0 (PEC 5.5.28). Detalhes em [novidades-pec-6.0.2.md](novidades-pec-6.0.2.md).

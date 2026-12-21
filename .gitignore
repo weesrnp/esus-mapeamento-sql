@@ -10,3 +10,5 @@ build/
 *.sqlite
 *.db
 .DS_Store
+node_modules/
+tests/pglite/work/

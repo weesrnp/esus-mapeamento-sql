@@ -18,9 +18,29 @@ WITH vinc AS (
     WHERE nu_ine_vinc_equipe IN (:'ine_1', :'ine_2', :'ine_3') AND co_cidadao IS NOT NULL
     ORDER BY co_cidadao, nu_ine_vinc_equipe
 ),
+ods_chaves AS (           -- base inteira antes do recorte de equipe: detecta CPF/CNS duplicados globalmente
+    SELECT co_cidadao,
+           nullif(regexp_replace(coalesce(nu_cpf_cidadao, ''), '\D', '', 'g'), '') AS cpf,
+           nullif(regexp_replace(coalesce(nu_cns_cidadao, ''), '\D', '', 'g'), '') AS cns
+    FROM tb_ods_cidadaos_vinculados
+    WHERE co_cidadao IS NOT NULL
+),
+cpf_unico AS (
+    SELECT cpf, min(co_cidadao) AS co_cidadao FROM ods_chaves WHERE cpf IS NOT NULL GROUP BY cpf HAVING count(DISTINCT co_cidadao) = 1
+),
+cns_unico AS (
+    SELECT cns, min(co_cidadao) AS co_cidadao FROM ods_chaves WHERE cns IS NOT NULL GROUP BY cns HAVING count(DISTINCT co_cidadao) = 1
+),
 mapa_doc AS (
-    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cns IS NOT NULL AND f.nu_cns = v.cns
-    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
+    FROM tb_fat_cidadao_pec f
+    JOIN cns_unico u ON f.co_cidadao IS NULL AND f.nu_cns = u.cns
+    JOIN vinc v ON v.co_cidadao = u.co_cidadao
+    UNION
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
+    FROM tb_fat_cidadao_pec f
+    JOIN cpf_unico u ON f.co_cidadao IS NULL AND f.nu_cpf_cidadao = u.cpf
+    JOIN vinc v ON v.co_cidadao = u.co_cidadao
 ),
 mapa AS (
     SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao = v.co_cidadao

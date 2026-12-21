@@ -48,7 +48,7 @@ Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco. As con
 | Arquivos SQL (`39` consultas analíticas + `2` scripts DDL) | 41, em 5 categorias | [`sql/`](sql) |
 | Armadilhas do banco | 21 | [`docs/armadilhas.md`](docs/armadilhas.md) |
 | Nós e ligações no grafo | 158 e 538 | [`graph/`](graph) |
-| Testes automatizados | 15 | [`tests/`](tests) |
+| Testes automatizados (`unittest` + bateria sintética PGlite) | 15 + 17 | [`tests/`](tests) |
 
 Cada tabela tem uma página só dela, com as colunas, o tipo de cada uma, se é obrigatória, qual é a chave primária e para qual tabela cada chave estrangeira aponta. Os índices da pasta [`docs/`](docs) são montados a partir dos próprios arquivos, então estão sempre batendo com o que tem no repositório.
 
@@ -191,6 +191,15 @@ O validador abre a conexão em modo somente leitura, com limite de 30 segundos p
 
 Num clone novo, os testes que dependem de banco, de Node.js ou do arquivo de termos privados são pulados.
 
+Para reproduzir a bateria sintética em PGlite (sem servidor nem dados reais, 17 cenários de regressão):
+
+```bash
+python3 tests/pglite/prepare.py
+npm ci --prefix tests/pglite --ignore-scripts --no-audit --no-fund
+node tests/pglite/check.mjs
+node tests/pglite/fixtures.mjs
+```
+
 ### Trazer consultas das suas anotações
 
 Se você guarda SQL em notas Markdown, dá para trazer tudo de uma vez:
@@ -231,7 +240,7 @@ O script procura CPF, CNS, IP, senha, caminho de pasta do seu computador e códi
 - O mapa é da versão **6.0.2** do PEC. Em outras versões pode faltar ou sobrar tabela e coluna, então rode o `extract_schema.py` e o `validate_sql.py` no seu banco antes de confiar numa consulta. Para o PEC 5.6.1, use a release [v2.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v2.0.0). Em instalações 5.5.28 onde a tabela de vinculados ainda se chama `tb_acomp_cidadaos_vinculados` (renomeada na migração 5.5.32), use a release [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0) e confira o catálogo da sua instalação.
 - **SQL analítico × DDL:** 39 arquivos são consultas `SELECT` somente leitura e **2 arquivos são scripts DDL** que criam objetos: [`cadastro_e_territorio/04_funcao_pl_pgsql_no_postgresql.sql`](sql/cadastro_e_territorio/04_funcao_pl_pgsql_no_postgresql.sql) (cria a função `fn_validar_cns`, marcado como `status: revisar`) e [`modelagem_dw/04_ddl_da_camada_staging_postgresql.sql`](sql/modelagem_dw/04_ddl_da_camada_staging_postgresql.sql) (cria duas visões de staging). Execute esses dois apenas em um banco ou esquema analítico separado, nunca no banco de produção do PEC.
 - Alguns códigos mudam de uma versão para outra, como tipo de atendimento, desfecho de visita e motivo de saída do cadastro. Por isso as consultas buscam esses valores pela descrição, mas vale conferir na sua instalação.
-- **Limites da validação:** o `scripts/validate_sql.py` executa `EXPLAIN` (sem `ANALYZE`), comprovando sintaxe, tabelas, colunas e plano no banco real, mas sem ler linhas de resultado. A conferência das regras de negócio foi complementada com casos sintéticos em PGlite sobre o esquema 6.0.2. Os indicadores daqui servem para acompanhar e conferir números localmente; o resultado oficial é o publicado pelo Ministério da Saúde no SIAPS/SISAB.
+- **Limites da validação:** o `scripts/validate_sql.py` valida 41 arquivos (**39 consultas `SELECT`** + `SELECT`s das **2 views** de staging via `EXPLAIN`, sem `ANALYZE`, e **1 função PL/pgSQL** classificada como DDL), comprovando sintaxe, tabelas, colunas e plano no banco real, mas sem ler linhas de resultado. A conferência das regras de negócio é reproduzível pela suíte sintética [`tests/pglite/`](tests/pglite) (PGlite sobre o esquema 6.0.2, 17 cenários). Os indicadores daqui servem para acompanhar e conferir números localmente; o resultado oficial é o publicado pelo Ministério da Saúde no SIAPS/SISAB.
 
 ## Mais documentação
 
