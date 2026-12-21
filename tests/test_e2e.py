@@ -515,5 +515,239 @@ class TestDiffSchema(unittest.TestCase):
         self.assertIn("`extra`", res.stdout)
 
 
+class TestApplyDicionario(unittest.TestCase):
+    """Overlays de dicionário (scripts/apply_dicionario.py)."""
+
+    def _base_schema(self) -> list[dict]:
+        return [
+            {
+                "nome": "tb_dim_alpha",
+                "tipo": "tabela",
+                "grupo": "dimensoes",
+                "colunas": [
+                    {"n": 1, "nome": "co_seq_alpha", "tipo": "bigint", "obrigatoria": True, "descricao": None},
+                    {"n": 2, "nome": "ds_alpha", "tipo": "text", "obrigatoria": False, "descricao": None},
+                ],
+                "pk": ["co_seq_alpha"],
+                "fk": [],
+                "unique": [],
+            },
+            {
+                "nome": "tb_fat_beta",
+                "tipo": "tabela",
+                "grupo": "fatos",
+                "colunas": [
+                    {"n": 1, "nome": "co_seq_beta", "tipo": "bigint", "obrigatoria": True, "descricao": None},
+                    {"n": 2, "nome": "co_dim_alpha", "tipo": "bigint", "obrigatoria": False, "descricao": None},
+                ],
+                "pk": ["co_seq_beta"],
+                "fk": [{"colunas": ["co_dim_alpha"], "ref_tabela": "tb_dim_alpha", "ref_colunas": ["co_seq_alpha"]}],
+                "unique": [],
+            },
+            {
+                "nome": "tb_intocada",
+                "tipo": "tabela",
+                "grupo": "outras",
+                "colunas": [
+                    {"n": 1, "nome": "id", "tipo": "integer", "obrigatoria": True, "descricao": None},
+                ],
+                "pk": ["id"],
+                "fk": [],
+                "unique": [],
+            },
+        ]
+
+    def _setup_workspace(self, tmp: Path, overlays: dict[str, dict]) -> tuple[Path, Path, Path]:
+        schema_path = tmp / "schema.json"
+        dict_dir = tmp / "dicionario"
+        tables_dir = tmp / "tables"
+        dict_dir.mkdir()
+        schema_path.write_text(
+            json.dumps(self._base_schema(), ensure_ascii=False, indent=1),
+            encoding="utf-8",
+        )
+        for name, data in overlays.items():
+            (dict_dir / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+        # Cria página base da tabela que não está no overlay para garantir que não será tocada
+        untouched_dir = tables_dir / "outras"
+        untouched_dir.mkdir(parents=True)
+        (untouched_dir / "tb_intocada.md").write_text("# tb_intocada\noriginal\n", encoding="utf-8")
+        return schema_path, dict_dir, tables_dir
+
+    def _run_apply(
+        self,
+        schema_path: Path,
+        dict_dir: Path,
+        tables_dir: Path,
+        extra_args: list[str] | None = None,
+    ) -> subprocess.CompletedProcess:
+        script = PROJECT_ROOT / "scripts" / "apply_dicionario.py"
+        cmd = [
+            PYTHON_EXE,
+            str(script),
+            "--schema",
+            str(schema_path),
+            "--dicionario",
+            str(dict_dir),
+            "--tables-dir",
+            str(tables_dir),
+            *(extra_args or []),
+        ]
+        return subprocess.run(cmd, cwd=str(PROJECT_ROOT), capture_output=True, encoding="utf-8", errors="replace")
+
+    def test_valid_merge_enriches_only_overlay_tables_and_preserves_schema(self) -> None:
+        overlays = {
+            "01_dims.json": {
+                "schema_version": "6.0.2",
+                "tabelas": {
+                    "tb_dim_alpha": {
+                        "descricao": "Dimensão sintética de teste.",
+                        "fonte": "oficial_bridge_8.7.5",
+                        "colunas": {
+                            "co_seq_alpha": {
+                                "descricao": "Chave primária da dimensão.",
+                                "fonte": "oficial_bridge_8.7.5",
+                            },
+                            "ds_alpha": {
+                                "descricao": "Rótulo | descrição com barra.",
+                                "fonte": "nota_campo_pec_6.0.2",
+                                "valores": "1 = padrão\n2 = alternativa",
+                            },
+                        },
+                    }
+                },
+            },
+            "02_fatos.json": {
+                "schema_version": "6.0.2",
+                "tabelas": {
+                    "tb_fat_beta": {
+                        "descricao": "Fato sintético de teste.",
+                        "fonte": "inferida",
+                        "colunas": {
+                            "co_seq_beta": {
+                                "descricao": "Identificador do fato.",
+                                "fonte": "inferida",
+                            },
+                            "co_dim_alpha": {
+                                "descricao": "Referência à dimensão alpha.",
+                                "fonte": "inferida",
+                            },
+                        },
+                    }
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            schema_path, dict_dir, tables_dir = self._setup_workspace(tmp, overlays)
+            schema_before = schema_path.read_text(encoding="utf-8")
+
+            res_check = self._run_apply(schema_path, dict_dir, tables_dir, ["--check", "--stats"])
+            self.assertEqual(res_check.returncode, 0, res_check.stderr)
+            self.assertIn("Tabelas cobertas: 2/3", res_check.stdout)
+            self.assertIn("Colunas cobertas: 4/5", res_check.stdout)
+            self.assertIn("oficial_bridge_8.7.5: 1", res_check.stdout)
+            self.assertIn("nota_campo_pec_6.0.2: 1", res_check.stdout)
+            self.assertIn("inferida: 2", res_check.stdout)
+            self.assertFalse((tables_dir / "dimensoes" / "tb_dim_alpha.md").exists())
+
+            res_apply = self._run_apply(schema_path, dict_dir, tables_dir)
+            self.assertEqual(res_apply.returncode, 0, res_apply.stderr)
+            self.assertEqual(schema_path.read_text(encoding="utf-8"), schema_before)
+
+            alpha_md = (tables_dir / "dimensoes" / "tb_dim_alpha.md").read_text(encoding="utf-8")
+            self.assertIn("| # | Coluna | Tipo | Obrigatória | Chave | Descrição | Valores / Notas | Fonte |", alpha_md)
+            self.assertIn("> Dimensão sintética de teste.", alpha_md)
+            self.assertIn("Rótulo \\| descrição com barra.", alpha_md)
+            self.assertIn("1 = padrão<br>2 = alternativa", alpha_md)
+            self.assertIn("Referenciada por: `tb_fat_beta`", alpha_md)
+            self.assertIn("Legenda de `Fonte`:", alpha_md)
+            self.assertIn("`oficial_bridge_8.7.5`", alpha_md)
+
+            beta_md = (tables_dir / "fatos" / "tb_fat_beta.md").read_text(encoding="utf-8")
+            self.assertIn("FK → tb_dim_alpha", beta_md)
+
+            untouched_md = (tables_dir / "outras" / "tb_intocada.md").read_text(encoding="utf-8")
+            self.assertEqual(untouched_md, "# tb_intocada\noriginal\n")
+
+    def test_orphan_column_and_invalid_entries_fail_check(self) -> None:
+        overlays = {
+            "bad.json": {
+                "schema_version": "6.0.2",
+                "tabelas": {
+                    "tb_dim_alpha": {
+                        "descricao": "Tabela válida com coluna órfã.",
+                        "fonte": "oficial_bridge_8.7.5",
+                        "colunas": {
+                            "coluna_inexistente": {
+                                "descricao": "Não existe no schema.",
+                                "fonte": "inferida",
+                            }
+                        },
+                    }
+                },
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            schema_path, dict_dir, tables_dir = self._setup_workspace(tmp, overlays)
+            res = self._run_apply(schema_path, dict_dir, tables_dir, ["--check"])
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("coluna_inexistente", res.stderr)
+            self.assertFalse((tables_dir / "dimensoes" / "tb_dim_alpha.md").exists())
+
+    def test_duplicate_table_across_files_fails(self) -> None:
+        entry = {
+            "schema_version": "6.0.2",
+            "tabelas": {
+                "tb_dim_alpha": {
+                    "descricao": "Duplicada entre arquivos.",
+                    "fonte": "inferida",
+                    "colunas": {
+                        "co_seq_alpha": {"descricao": "PK.", "fonte": "inferida"},
+                    },
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            schema_path, dict_dir, tables_dir = self._setup_workspace(tmp, {"a.json": entry, "b.json": entry})
+            res = self._run_apply(schema_path, dict_dir, tables_dir, ["--check"])
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("duplicada", res.stderr)
+            self.assertIn("a.json", res.stderr)
+            self.assertIn("b.json", res.stderr)
+
+    def test_markdown_enrichment_is_idempotent(self) -> None:
+        overlays = {
+            "01.json": {
+                "schema_version": "6.0.2",
+                "tabelas": {
+                    "tb_dim_alpha": {
+                        "descricao": "Teste de idempotência.",
+                        "fonte": "oficial_bridge_8.7.5",
+                        "colunas": {
+                            "co_seq_alpha": {"descricao": "PK.", "fonte": "oficial_bridge_8.7.5"},
+                            "ds_alpha": {"descricao": "Descrição.", "fonte": "inferida", "valores": "A | B"},
+                        },
+                    }
+                },
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp = Path(tmp_str)
+            schema_path, dict_dir, tables_dir = self._setup_workspace(tmp, overlays)
+            res1 = self._run_apply(schema_path, dict_dir, tables_dir)
+            self.assertEqual(res1.returncode, 0, res1.stderr)
+            md_path = tables_dir / "dimensoes" / "tb_dim_alpha.md"
+            first = md_path.read_bytes()
+
+            res2 = self._run_apply(schema_path, dict_dir, tables_dir)
+            self.assertEqual(res2.returncode, 0, res2.stderr)
+            second = md_path.read_bytes()
+            self.assertEqual(first, second)
+
+
 if __name__ == "__main__":
     unittest.main()

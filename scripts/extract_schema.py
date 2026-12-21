@@ -138,6 +138,21 @@ def main() -> None:
             lines += ["", "Referenciada por: " + ", ".join(f"`{r}`" for r in sorted(set(refs[t['nome']])))]
         (d / f"{t['nome']}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    dict_dir = out / "dicionario"
+    if dict_dir.is_dir() and any(dict_dir.glob("*.json")):
+        try:
+            from . import apply_dicionario
+        except ImportError:
+            import apply_dicionario
+
+        rc = apply_dicionario.apply_dicionario(
+            schema_path=out / "schema.json",
+            dict_dir=dict_dir,
+            tables_dir=out / "tables",
+        )
+        if rc != 0:
+            raise SystemExit(rc)
+
     by_group = defaultdict(int)
     for t in tables.values():
         by_group[t["grupo"]] += 1

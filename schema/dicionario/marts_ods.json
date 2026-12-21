@@ -1,0 +1,1016 @@
+{
+  "schema_version": "6.0.2",
+  "tabelas": {
+    "tb_mrt_condicoes_saude": {
+      "descricao": "Tabela base do Data Mart com um registro corrente por cidadão vinculado a alguma equipe. Concentra últimos atendimentos, medições recentes, último procedimento e práticas de cuidado (CVAT), vigência do Bolsa Família e marcadores de inclusão (st_*) nas demais tabelas temáticas.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultimo_atend_medico": {
+          "descricao": "Data do último atendimento individual realizado por profissional médico, classificado pelo CBO da lotação, sem filtro de CIAP2 ou CID10.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultimo_atend_enfermagem": {
+          "descricao": "Data do último atendimento individual realizado por profissional enfermeiro, classificado pelo CBO da lotação, sem filtro de CIAP2 ou CID10.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultimo_atend_odonto": {
+          "descricao": "Data do último atendimento odontológico individual realizado por cirurgião-dentista, classificado pelo CBO da lotação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultimo_atendimento": {
+          "descricao": "Data do último atendimento, calculada como a maior data entre dt_ultimo_atend_medico, dt_ultimo_atend_enfermagem e dt_ultimo_atend_odonto.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_visita": {
+          "descricao": "Data da última visita domiciliar registrada para o cidadão, sem filtro de motivo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ultimo_peso": {
+          "descricao": "Valor do último peso registrado para o cidadão, avaliado de forma independente da altura.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_medicao_peso": {
+          "descricao": "Data da última medição de peso registrada para o cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ultima_altura": {
+          "descricao": "Valor da última altura registrada para o cidadão, avaliada de forma independente do peso.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_medicao_altura": {
+          "descricao": "Data da última medição de altura registrada para o cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ultima_pressao_arterial": {
+          "descricao": "Valor da última pressão arterial registrada para o cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_medicao_pa": {
+          "descricao": "Data da última medição de pressão arterial registrada para o cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_diabetes": {
+          "descricao": "Marcador de inclusão na temática de diabetes (tb_mrt_diabetes): cidadão com avaliação de CIAP2 ou CID10 do grupo de diabetes em tb_fat_problema_condicao.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_hipertensao": {
+          "descricao": "Marcador de inclusão na temática de hipertensão (tb_mrt_hipertensao): cidadão com avaliação de CIAP2 ou CID10 do grupo de hipertensão em tb_fat_problema_condicao.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_idoso": {
+          "descricao": "Marcador de inclusão na temática da pessoa idosa (tb_mrt_idoso): cidadão com 60 anos de idade ou mais.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_desenvolvimento_infantil": {
+          "descricao": "Marcador de inclusão na temática de desenvolvimento infantil (tb_mrt_desenv_infantil): cidadão de 0 a 4 anos (menos de 60 meses).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_saude_bucal": {
+          "descricao": "Marcador de inclusão na temática de saúde bucal (tb_mrt_saude_bucal): cidadão com registro de alguma consulta odontológica individual.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_saude_mulher": {
+          "descricao": "Marcador de inclusão na temática de saúde da mulher (tb_mrt_saude_mulher): 14 a 69 anos com sexo feminino (exceto identidade 'mulher transgênero'), sexo indeterminado ou sexo masculino com identidade 'homem transgênero'.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_gestante_puerpera": {
+          "descricao": "Marcador de inclusão na temática de gestação e puerpério (tb_mrt_gestante_puerpera): cidadão com pré-natal ativo no módulo de atendimento do PEC.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_lookup_etl": {
+          "descricao": "Controle interno do ETL que indica se o registro precisa ser reprocessado.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "ds_vigencia_bolsa_familia": {
+          "descricao": "Vigência do Bolsa Família obtida da importação de beneficiários. Preenchida apenas quando o cidadão é beneficiário.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Formato AAAA0S (ex.: 202401)"
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Menor data futura em que algum dado vence e as temáticas precisam ser reavaliadas, incluindo a próxima transição etária. Nula quando nenhum vencimento se aplica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultimo_procedimento": {
+          "descricao": "Data do último procedimento ou vacinação fora de atendimento individual ou odontológico (regra CVAT). Desconsidera transcrição de caderneta, escuta inicial, registros excluídos/cancelados e datas futuras.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; nulo quando não há registro."
+        },
+        "tp_ultimo_procedimento": {
+          "descricao": "Tipo do último procedimento de dt_ultimo_procedimento (regra CVAT). Se houver ambos na mesma data, prevalece VACINACAO.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "VACINACAO | PROCEDIMENTO (nulo quando dt_ultimo_procedimento é nula)"
+        },
+        "dt_ultima_pratica_cuidado": {
+          "descricao": "Data da prática de cuidado mais recente (regra CVAT). Conta uma prática por tipo e por dia; desconsidera registros excluídos/cancelados e datas futuras.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; nulo quando não há registro."
+        },
+        "tp_ultima_pratica_cuidado": {
+          "descricao": "Tipo da prática de cuidado mais recente. Em caso de empate na mesma data, prevalece a ordem: ATEND_INDIVIDUAL, ATEND_ODONTOLOGICO, VISITA_DOMICILIAR, ATIVIDADE_COLETIVA, CONSUMO_ALIMENTAR.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "ATEND_INDIVIDUAL | ATEND_ODONTOLOGICO | VISITA_DOMICILIAR (desfecho 'Visita realizada') | ATIVIDADE_COLETIVA (participante identificado) | CONSUMO_ALIMENTAR (apenas em dia sem outra prática)"
+        },
+        "dt_penultima_pratica_cuidado": {
+          "descricao": "Data da prática de cuidado anterior à de dt_ultima_pratica_cuidado, podendo ser do mesmo dia. Nula quando há menos de duas práticas.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8"
+        },
+        "tp_penultima_pratica_cuidado": {
+          "descricao": "Tipo da prática de cuidado referente a dt_penultima_pratica_cuidado. Nula quando dt_penultima_pratica_cuidado é nula.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Mesmos valores de tp_ultima_pratica_cuidado"
+        }
+      }
+    },
+    "tb_mrt_desenv_infantil": {
+      "descricao": "Acompanhamento corrente do desenvolvimento infantil para crianças com menos de 60 meses (st_desenvolvimento_infantil = 1 em tb_mrt_condicoes_saude). Consolida consultas, medições de peso/altura, visitas domiciliares de ACS/TACS e suplementação de Vitamina A. Vacinas ficam em tb_mrt_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_primeira_conslt_anos": {
+          "descricao": "Componente anos da idade na data da primeira consulta médica ou de enfermagem (qualquer tipo) realizada até os 24 meses.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_primeira_conslt_meses": {
+          "descricao": "Componente meses da idade na data da primeira consulta médica ou de enfermagem (qualquer tipo) realizada até os 24 meses.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_primeira_conslt_dias": {
+          "descricao": "Componente dias da idade na data da primeira consulta médica ou de enfermagem (qualquer tipo) realizada até os 24 meses.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_ate_24m": {
+          "descricao": "Quantidade de consultas com médico ou enfermeiro realizadas até os 24 meses de idade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_medicoes_peso_altura_24m": {
+          "descricao": "Quantidade de dias antes dos 24 meses de idade com registro de peso e de altura, no mesmo atendimento ou em atendimentos diferentes no mesmo dia.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: contagem por dia (dois atendimentos com peso e altura no mesmo dia contam como 1)."
+        },
+        "nu_visitas_dom_24m": {
+          "descricao": "Quantidade de visitas domiciliares de ACS ou TACS com motivo criança ou recém-nascido até os 24 meses de idade.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 (ACS) ou 322255 (TACS)."
+        },
+        "dt_ultima_suplementacao_vit_a": {
+          "descricao": "Data da última aplicação de suplementação de Vitamina A.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 01.01.04.005-9 (0101040059)"
+        },
+        "nu_idade_ult_supl_vit_a_anos": {
+          "descricao": "Componente anos da idade na data da última suplementação de Vitamina A.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_ult_supl_vit_a_meses": {
+          "descricao": "Componente meses da idade na data da última suplementação de Vitamina A.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_ult_supl_vit_a_dias": {
+          "descricao": "Componente dias da idade na data da última suplementação de Vitamina A.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_doses_vit_a_6a11m": {
+          "descricao": "Quantidade de doses de Vitamina A administradas entre 6 e 11 meses de idade.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 01.01.04.005-9 (0101040059)"
+        },
+        "nu_doses_vit_a_12a23m": {
+          "descricao": "Quantidade de doses de Vitamina A administradas entre 12 e 23 meses de idade.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 01.01.04.005-9 (0101040059)"
+        },
+        "nu_doses_vit_a_24a59m": {
+          "descricao": "Quantidade de doses de Vitamina A administradas entre 24 e 59 meses de idade.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 01.01.04.005-9 (0101040059)"
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data em que o dado mais antigo sai da janela considerada. Nula quando não há dados na janela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_30_dias_vida": {
+          "descricao": "Data em que a criança completa 30 dias de vida (nascimento + 30 dias). Prazo da primeira consulta e da primeira visita domiciliar (indicador C2).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8"
+        },
+        "dt_6_meses_vida": {
+          "descricao": "Data em que a criança completa 6 meses de vida (nascimento + 6 meses). Prazo da segunda visita domiciliar (indicador C2).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8"
+        },
+        "dt_primeira_conslt_presencial": {
+          "descricao": "Data da primeira consulta presencial de médico ou enfermeiro. Desconsidera chamadas de vídeo e consultas sem participação do cidadão.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; substitui dt_primeira_consulta."
+        },
+        "dt_primeira_visita_acs_tacs": {
+          "descricao": "Data da primeira visita domiciliar de ACS ou TACS com motivo criança ou recém-nascido.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; substitui dt_primeira_visita. Apenas CBO 515105 ou 322255."
+        },
+        "dt_segunda_visita_acs_tacs": {
+          "descricao": "Data da segunda visita domiciliar de ACS ou TACS com motivo criança ou recém-nascido.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; substitui dt_segunda_visita. Apenas CBO 515105 ou 322255."
+        }
+      }
+    },
+    "tb_mrt_diabetes": {
+      "descricao": "Acompanhamento corrente de cidadãos com diabetes (st_diabetes = 1 em tb_mrt_condicoes_saude). Consolida consultas, hemoglobina glicada, avaliação dos pés, medição recente de peso/altura e visitas domiciliares de ACS/TACS em janela de 36 meses.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "vl_hemoglobina_glicada": {
+          "descricao": "Valor do último resultado de hemoglobina glicada avaliado, em percentual (%), obtido de tb_fat_atd_ind_exames.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_exame_hemoglobina_glicada": {
+          "descricao": "Data do último exame de hemoglobina glicada consolidado a partir de MIP, MIAI e exames do atendimento individual.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 02.02.01.050-3 (0202010503)"
+        },
+        "dt_solicitacao_hemoglobin_glcd": {
+          "descricao": "Data da última solicitação do exame de hemoglobina glicada consolidada a partir de MIP, MIAI e exames do atendimento individual.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "SIGTAP 02.02.01.050-3 (0202010503)"
+        },
+        "dt_avaliacao_pes": {
+          "descricao": "Data da última avaliação dos pés, identificada pelo grupo SIGTAP de avaliação dos pés.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_problema_ativo": {
+          "descricao": "Indica se diabetes consta como problema ativo na evolução mais recente de tb_fat_problema_condicao.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "dt_ultima_consulta_diabetes": {
+          "descricao": "Data da última consulta médica ou de enfermagem com CIAP2 ou CID10 do grupo de diabetes.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_diabetes_36_meses": {
+          "descricao": "Quantidade de consultas com médico ou enfermeiro com CIAP2 ou CID10 de diabetes nos últimos 36 meses a partir do processamento.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_penultima_visita_dom_diabts": {
+          "descricao": "Data da visita domiciliar de ACS/TACS com motivo diabetes mais recente feita 30 ou mais dias antes da última, nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255; visitas intermediárias com intervalo < 30 dias entram apenas na contagem."
+        },
+        "dt_ultima_visita_dom_diabetes": {
+          "descricao": "Data da última visita domiciliar de ACS/TACS com motivo diabetes nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "nu_visitas_dom_diabetes_36_mss": {
+          "descricao": "Quantidade de visitas domiciliares de ACS/TACS com motivo diabetes nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data em que a consulta ou visita mais antiga sai da janela de 36 meses. Nula quando não há dados na janela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_medicao_peso_altura": {
+          "descricao": "Dia mais recente, nos últimos 12 meses a partir do processamento, com registro de peso e de altura no mesmo atendimento ou em atendimentos diferentes.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8 (regra por dia)."
+        }
+      }
+    },
+    "tb_mrt_gestante_puerpera": {
+      "descricao": "Acompanhamento corrente do pré-natal e puerpério (st_gestante_puerpera = 1 em tb_mrt_condicoes_saude). Reúne datas da gestação, consultas, medições, exames por trimestre, atendimentos odontológicos e visitas domiciliares de ACS/TACS. Vacina dTpa fica em tb_mrt_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_dum": {
+          "descricao": "Data da última menstruação (DUM) registrada no atendimento individual médico ou de enfermagem.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_desfecho_gestacao": {
+          "descricao": "Data do desfecho da gestação registrada no pré-natal. Na ausência, usa a data de fim do problema do grupo de desfecho e, por fim, a data do atendimento.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_fim_puerperio": {
+          "descricao": "Data de fim do puerpério, calculada como dt_desfecho_gestacao somada a 42 dias.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_inicio_gestacao_eco": {
+          "descricao": "Data de início da gestação estimada a partir do resultado de ecografia obstétrica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_alto_risco": {
+          "descricao": "Indica se houve avaliação de CIAP2 ou CID10 do grupo de alto risco gestacional dentro da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Risco habitual; 1 - Alto risco"
+        },
+        "tp_fonte_idade_gestacional": {
+          "descricao": "Fonte selecionada no pré-natal (ou registro tardio) para cálculo da idade gestacional.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "DUM (data da última menstruação) | US (ecografia obstétrica)"
+        },
+        "dt_dpp_cronologica": {
+          "descricao": "Data provável do parto cronológica, calculada como dt_ultima_dum somada a 280 dias.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_dpp_ecografica": {
+          "descricao": "Data provável do parto obtida do resultado da ecografia obstétrica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_prim_12_sem": {
+          "descricao": "Quantidade de consultas de pré-natal (médico ou enfermeiro, com CIAP2/CID10 de pré-natal) nas primeiras 12 semanas de gestação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_pre_natal": {
+          "descricao": "Total de consultas de pré-natal com médico ou enfermeiro durante o período da gestação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_puerperio": {
+          "descricao": "Quantidade de consultas com médico ou enfermeiro no puerpério, com CIAP2/CID10 de desfecho ou CID10 Z37/Z38.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: inclui CID10 Z370, Z371, Z372, Z373, Z374, Z375, Z376, Z377, Z379 e Z38."
+        },
+        "dt_ult_consulta_pre_natal": {
+          "descricao": "Data da última consulta de pré-natal realizada durante o período da gestação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_consulta_puerperio": {
+          "descricao": "Data da última consulta no período de puerpério, considerando também os CID10 Z37 e Z38.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: inclui CID10 Z370-Z377, Z379 e Z38."
+        },
+        "nu_medicoes_pa": {
+          "descricao": "Quantidade de medições de pressão arterial realizadas durante o período da gestação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_medicoes_peso_altura": {
+          "descricao": "Quantidade de dias da gestação com registro de peso e de altura, no mesmo atendimento ou em atendimentos diferentes.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: contagem por dia (dois atendimentos com peso e altura no mesmo dia contam como 1)."
+        },
+        "nu_medicoes_altura_uterina": {
+          "descricao": "Quantidade de medições de altura uterina registradas no pré-natal (e registro tardio) durante a gestação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sifilis_1_tri": {
+          "descricao": "Situação do exame/procedimento de sífilis no 1º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "st_sifilis_3_tri": {
+          "descricao": "Situação do exame/procedimento de sífilis no 3º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "st_hiv_1_tri": {
+          "descricao": "Situação do exame/procedimento de HIV no 1º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "st_hiv_3_tri": {
+          "descricao": "Situação do exame/procedimento de HIV no 3º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "st_hepatite_b_1_tri": {
+          "descricao": "Situação do exame/procedimento de hepatite B no 1º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "st_hepatite_c_1_tri": {
+          "descricao": "Situação do exame/procedimento de hepatite C no 1º trimestre da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim; 2 - Não se aplica"
+        },
+        "nu_visitas_dom_pre_natal": {
+          "descricao": "Quantidade de visitas domiciliares de ACS ou TACS com motivo gestante durante o período da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data de reprocessamento automático correspondente ao início do 3º trimestre (DUM + 196 dias) para gestações no 1º ou 2º trimestre. Nula após o desfecho ou quando já está no 3º trimestre.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_gestacional_desfecho": {
+          "descricao": "Idade gestacional, em dias, na data do desfecho, calculada a partir da fonte em tp_fonte_idade_gestacional. Nula sem desfecho ou sem data de início da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.5.35."
+        },
+        "nu_visitas_puerperio_acs_tacs": {
+          "descricao": "Quantidade de visitas domiciliares de ACS ou TACS com motivo puérpera no período de puerpério.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; substitui nu_visitas_dom_puerperio. Apenas CBO 515105 ou 322255."
+        },
+        "nu_consultas_odonto_cd_tsb": {
+          "descricao": "Quantidade de atendimentos odontológicos individuais de cirurgião-dentista ou TSB durante a gestação. Zero quando não há início da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; substitui nu_consultas_odonto."
+        }
+      }
+    },
+    "tb_mrt_hipertensao": {
+      "descricao": "Acompanhamento corrente de cidadãos com hipertensão (st_hipertensao = 1 em tb_mrt_condicoes_saude). Consolida consultas, medições de pressão arterial, medição recente de peso/altura e visitas domiciliares de ACS/TACS em janela de 36 meses.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_problema_ativo": {
+          "descricao": "Indica se hipertensão consta como problema ativo na evolução mais recente de tb_fat_problema_condicao.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "dt_ultima_consulta_hipertensao": {
+          "descricao": "Data da última consulta médica ou de enfermagem com CIAP2 ou CID10 do grupo de hipertensão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_consultas_hipert_36_meses": {
+          "descricao": "Quantidade de consultas com médico ou enfermeiro com CIAP2 ou CID10 de hipertensão nos últimos 36 meses a partir do processamento.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_penultima_visita_dom_hipert": {
+          "descricao": "Data da visita domiciliar de ACS/TACS com motivo hipertensão mais recente feita 30 ou mais dias antes da última, nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255; visitas intermediárias com intervalo < 30 dias entram apenas na contagem."
+        },
+        "dt_ultima_visita_dom_hipert": {
+          "descricao": "Data da última visita domiciliar de ACS/TACS com motivo hipertensão nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "nu_visitas_dom_hipert_36_meses": {
+          "descricao": "Quantidade de visitas domiciliares de ACS/TACS com motivo hipertensão nos últimos 36 meses.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "nu_medicoes_pa_36_meses": {
+          "descricao": "Quantidade de medições de pressão arterial nos últimos 36 meses, sem filtro de CIAP2 ou CID10, vindas de procedimentos, atendimento individual, odonto e visita domiciliar.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data em que a consulta ou visita mais antiga sai da janela de 36 meses. Nula quando não há dados na janela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_medicao_peso_altura": {
+          "descricao": "Dia mais recente, nos últimos 12 meses a partir do processamento, com registro de peso e de altura no mesmo atendimento ou em atendimentos diferentes.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8 (regra por dia)."
+        }
+      }
+    },
+    "tb_mrt_idoso": {
+      "descricao": "Acompanhamento corrente da pessoa idosa com 60 anos ou mais (st_idoso = 1 em tb_mrt_condicoes_saude). Consolida o último IVCF-20 e suas 13 dimensões, medições de peso/altura em 12 meses, visitas de ACS/TACS em 36 meses e última consulta. Vacina influenza fica em tb_mrt_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_ivcf": {
+          "descricao": "Indica se o cidadão possui registro de avaliação IVCF-20.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "nu_ivcf_resultado": {
+          "descricao": "Pontuação total do último IVCF-20 aplicado ao cidadão.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 a 40"
+        },
+        "dt_ivcf_resultado": {
+          "descricao": "Data e hora do registro do último IVCF-20 aplicado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_idade": {
+          "descricao": "Indica se a dimensão 'Idade' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_percepcao_saude": {
+          "descricao": "Indica se a dimensão 'Percepção da saúde' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_avd_instrumental": {
+          "descricao": "Indica se a dimensão 'AVD Instrumental' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_avd_basica": {
+          "descricao": "Indica se a dimensão 'AVD Básica' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_cognicao": {
+          "descricao": "Indica se a dimensão 'Cognição' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_humor": {
+          "descricao": "Indica se a dimensão 'Humor' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_alcance_preensao_pinca": {
+          "descricao": "Indica se a dimensão 'Alcance, preensão e pinça' (grupo Mobilidade) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_cap_aerobica_muscular": {
+          "descricao": "Indica se a dimensão 'Capacidade aeróbica e/ou muscular' (grupo Mobilidade) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_marcha": {
+          "descricao": "Indica se a dimensão 'Marcha' (grupo Mobilidade) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_continencia": {
+          "descricao": "Indica se a dimensão 'Continência esfincteriana' (grupo Mobilidade) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_visao": {
+          "descricao": "Indica se a dimensão 'Visão' (grupo Comunicação) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_audicao": {
+          "descricao": "Indica se a dimensão 'Audição' (grupo Comunicação) do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sg_comorbidade": {
+          "descricao": "Indica se a dimensão 'Comorbidade múltipla' do último IVCF-20 foi considerada alterada.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_medicoes_peso_altura_12m": {
+          "descricao": "Quantidade de dias nos últimos 12 meses a partir do processamento com registro de peso e de altura, no mesmo atendimento ou em atendimentos diferentes.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: contagem por dia."
+        },
+        "nu_visitas_dom_idoso_36_meses": {
+          "descricao": "Quantidade de visitas domiciliares de ACS/TACS nos últimos 36 meses, sem filtro de motivo.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "dt_penultima_visita_dom_idoso": {
+          "descricao": "Data da visita domiciliar de ACS/TACS mais recente feita 30 ou mais dias antes da última, nos últimos 36 meses, sem filtro de motivo.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "dt_ultima_visita_dom_idoso": {
+          "descricao": "Data da última visita domiciliar de ACS/TACS nos últimos 36 meses, sem filtro de motivo.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Regra 5.6.8: apenas CBO 515105 ou 322255."
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data em que o dado mais antigo sai da janela considerada. Nula quando não há dados na janela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_consulta": {
+          "descricao": "Data do último atendimento individual realizado por médico ou enfermeiro, sem filtro de CIAP2/CID10 e sem limite de período.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8."
+        }
+      }
+    },
+    "tb_mrt_saude_bucal": {
+      "descricao": "Acompanhamento corrente de saúde bucal para cidadãos com ao menos uma consulta odontológica (st_saude_bucal = 1 em tb_mrt_condicoes_saude). Não possui dt_proxima_expiracao por não usar janela temporal.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_primeira_consulta": {
+          "descricao": "Data do último atendimento com tipo de consulta 'primeira consulta odontológica programática'.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_tratamento_concluido": {
+          "descricao": "Data do último atendimento odontológico com conduta 'tratamento concluído'.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "MIAOI: tiposEncamOdonto opção 15 - Tratamento concluído."
+        },
+        "dt_ult_trat_rest_atraumatico": {
+          "descricao": "Data do último tratamento restaurador atraumático (ART) registrado nos procedimentos do atendimento odontológico.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_escovacao_supervisionada_ac": {
+          "descricao": "Data da última escovação dental supervisionada registrada em atividade coletiva.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_procedimentos_preventivos": {
+          "descricao": "Quantidade de procedimentos odontológicos preventivos realizados. Orientação de higiene bucal é registrada no Plano no PEC, não no odontograma.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_exodontias_dentes": {
+          "descricao": "Quantidade de exodontias de dentes permanentes realizadas.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_mrt_saude_mulher": {
+      "descricao": "Acompanhamento corrente da saúde da mulher (st_saude_mulher = 1 em tb_mrt_condicoes_saude). Consolida exames de ISTs e rastreamento de câncer de colo de útero (incluindo HPV molecular) e de mama. Vacina HPV fica em tb_mrt_vacina. Não possui dt_proxima_expiracao.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave primária. Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_consulta": {
+          "descricao": "Data da última consulta médica ou de enfermagem com CIAP2 ou CID10 do grupo de saúde sexual e reprodutiva.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_hiv": {
+          "descricao": "Data mais recente entre exame avaliado e procedimento registrado do grupo HIV.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_sifilis": {
+          "descricao": "Data mais recente entre exame avaliado e procedimento registrado do grupo sífilis.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_hepatite_b": {
+          "descricao": "Data mais recente entre exame avaliado e procedimento registrado do grupo hepatite B.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_hepatite_c": {
+          "descricao": "Data mais recente entre exame avaliado e procedimento registrado do grupo hepatite C.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_solic_ca_colo_ut": {
+          "descricao": "Data da última solicitação de exame de rastreamento de câncer de colo de útero (janela de 36 meses). Não inclui exame molecular de HPV.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_proc_solic_colo_ut": {
+          "descricao": "Descrição do procedimento solicitado de câncer de colo de útero, obtida de tb_dim_procedimento.ds_proced.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_aval_ca_colo_ut": {
+          "descricao": "Data da última avaliação de exame de rastreamento de câncer de colo de útero (janela de 36 meses). Não inclui exame molecular de HPV.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_proc_aval_colo_ut": {
+          "descricao": "Descrição do procedimento avaliado de câncer de colo de útero, obtida de tb_dim_procedimento.ds_proced.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_solic_ca_mama": {
+          "descricao": "Data da última solicitação de mamografia no rastreamento de câncer de mama.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_aval_ca_mama": {
+          "descricao": "Data da última avaliação de resultado de mamografia no rastreamento de câncer de mama.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao": {
+          "descricao": "Data e hora da última atualização do registro no Data Mart.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ult_solic_hpv_colo_ut": {
+          "descricao": "Data da última solicitação do exame molecular de detecção de HPV (janela de 60 meses no indicador C7).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; apenas SIGTAP 02.02.10.025-1 (0202100251). Não preenche dt_ult_solic_ca_colo_ut."
+        },
+        "dt_ult_aval_hpv_colo_ut": {
+          "descricao": "Data da última avaliação do exame molecular de detecção de HPV (janela de 60 meses no indicador C7).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8; apenas SIGTAP 02.02.10.025-1 (0202100251). Não preenche dt_ult_aval_ca_colo_ut."
+        }
+      }
+    },
+    "tb_mrt_vacina": {
+      "descricao": "Aplicações de vacina relevantes para as temáticas gestante/puérpera, pessoa idosa, saúde da mulher e desenvolvimento infantil (um registro por aplicação, N:1 com tb_fat_cidadao_pec). Não é o histórico vacinal completo do cidadão; influenza é limitada aos últimos 12 meses. Não possui dt_atualizacao.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_mrt_vacina": {
+          "descricao": "Chave primária. Código sequencial do registro.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_fat_cidadao_pec": {
+          "descricao": "Código identificador do cidadão, correspondente a co_seq_fat_cidadao_pec da tb_fat_cidadao_pec.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador_imuno": {
+          "descricao": "Identificador do imunobiológico, correspondente a nu_identificador da tb_dim_imunobiologico.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_dose": {
+          "descricao": "Nome da dose aplicada desnormalizado da tb_dim_dose_imunobiologico (ex.: 'Dose única', '1ª Dose').",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ordem_dose": {
+          "descricao": "Ordem numérica da dose aplicada, usada para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_vacina_aplicada": {
+          "descricao": "Data de aplicação da vacina.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_imunobiologico": {
+          "descricao": "Nome do imunobiológico aplicado, desnormalizado da tb_dim_imunobiologico.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "sg_imunobiologico": {
+          "descricao": "Sigla do imunobiológico aplicado, desnormalizada da tb_dim_imunobiologico.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_proxima_expiracao": {
+          "descricao": "Data em que a aplicação mais antiga sai da janela de relevância (ex.: influenza em 12 meses). Nula quando não há dados na janela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_idade_gestacional_semanas": {
+          "descricao": "Idade gestacional, em semanas completas, na data de aplicação da dTpa durante a gestação (mesma fonte de tb_mrt_gestante_puerpera). Nula para demais imunobiológicos ou sem início da gestação.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.8."
+        }
+      }
+    },
+    "tb_ods_cidadaos_vinculados": {
+      "descricao": "Tabela da camada ODS (antiga tb_acomp_cidadaos_vinculados até a 5.5.25; renomeada na 5.5.32) com o estado corrente de cadastro e vínculo de cada cidadão com uma equipe. Sem histórico. A coluna co_fat_cidadao_pec foi removida na 5.6.4; relacione às tabelas fato via co_cidadao.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_acomp_cidadaos_vinc": {
+          "descricao": "Chave primária. Código sequencial da tabela.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_cidadao": {
+          "descricao": "Nome completo do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_social_cidadao": {
+          "descricao": "Nome social do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_nascimento_cidadao": {
+          "descricao": "Data de nascimento do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_sexo_cidadao": {
+          "descricao": "Descrição do sexo do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "tp_identidade_genero_cidadao": {
+          "descricao": "Identidade de gênero declarada pelo cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_cpf_cidadao": {
+          "descricao": "CPF do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_cns_cidadao": {
+          "descricao": "CNS do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_usar_cadastro_individual": {
+          "descricao": "Indica se a opção 'Utilizando a informação do Cadastro Individual do cidadão' foi marcada ao vincular o cidadão à equipe.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_possui_fci": {
+          "descricao": "Indica se o cidadão possui Ficha de Cadastro Individual (FCI).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "st_possui_fcdt": {
+          "descricao": "Indica se o cidadão possui vínculo com Cadastro Domiciliar e Territorial (FCDT).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "0 - Não; 1 - Sim"
+        },
+        "nu_telefone_celular": {
+          "descricao": "Número do telefone celular do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_telefone_contato": {
+          "descricao": "Número do telefone de contato do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_unico_ultima_ficha": {
+          "descricao": "UUID da última FCI associada ao cidadão, correspondente a nu_uuid_ficha da tb_fat_cad_individual.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_ultima_atualizacao_cidadao": {
+          "descricao": "Data da última atualização dos dados do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_cidadao": {
+          "descricao": "Código identificador civil do cidadão. Chave recomendada para ligar às tabelas fato via tb_fat_cidadao_pec.co_cidadao após a remoção de co_fat_cidadao_pec (5.6.4).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "Filtrar tb_fat_cidadao_pec.st_deletar <> 1 e desempatar pelo maior co_seq_fat_cidadao_pec. Fallback por CPF/CNS apenas quando co_cidadao IS NULL, validando unicidade na base inteira antes do recorte."
+        },
+        "no_responsavel": {
+          "descricao": "Nome do responsável pelo cidadão, obtido pelo vínculo de responsável familiar no Cadastro Individual.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_fone_residencial": {
+          "descricao": "Número do telefone residencial do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_cnes_vinc_equipe": {
+          "descricao": "CNES da unidade de saúde responsável pelo cidadão conforme o vínculo corrente.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "dt_atualizacao_fcd": {
+          "descricao": "Data de atualização do Cadastro Domiciliar e Territorial (FCDT) que originou os dados domiciliares.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ine_vinc_equipe": {
+          "descricao": "INE da equipe responsável pelo cidadão conforme o vínculo corrente.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_equipe_vinc_equipe": {
+          "descricao": "Nome da equipe responsável pelo cidadão conforme o vínculo corrente.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_micro_area_tb_cidadao": {
+          "descricao": "Número da microárea definida no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_micro_area_domicilio": {
+          "descricao": "Número da microárea definida no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_tipo_logradouro_tb_cidadao": {
+          "descricao": "Nome do tipo de logradouro definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_logradouro_tb_cidadao": {
+          "descricao": "Logradouro definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_numero_tb_cidadao": {
+          "descricao": "Número do endereço definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sem_numero_tb_cidadao": {
+          "descricao": "Indicador de endereço sem número no Cadastro Individual do Cidadão.",
+          "fonte": "inferida",
+          "valores": "0 - Não; 1 - Sim (nota: a doc Bridge 8.7.5 escreve 'possui um número definido', possível inversão de redação em relação ao nome da coluna)."
+        },
+        "ds_complemento_tb_cidadao": {
+          "descricao": "Complemento do endereço definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_bairro_tb_cidadao": {
+          "descricao": "Nome do bairro definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_municipio_tb_cidadao": {
+          "descricao": "Nome do município definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "sg_uf_tb_cidadao": {
+          "descricao": "Sigla da UF definida no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_cep_tb_cidadao": {
+          "descricao": "CEP definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_tipo_logradouro_domicilio": {
+          "descricao": "Nome do tipo de logradouro definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_logradouro_domicilio": {
+          "descricao": "Logradouro definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_numero_domicilio": {
+          "descricao": "Número do endereço definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_sem_numero_domicilio": {
+          "descricao": "Indicador de endereço sem número no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "inferida",
+          "valores": "0 - Não; 1 - Sim (nota: a doc Bridge 8.7.5 escreve 'possui um número definido', possível inversão de redação em relação ao nome da coluna)."
+        },
+        "ds_complemento_domicilio": {
+          "descricao": "Complemento do endereço definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_bairro_domicilio": {
+          "descricao": "Nome do bairro definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_municipio_domicilio": {
+          "descricao": "Nome do município definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "sg_uf_domicilio": {
+          "descricao": "Sigla da UF definida no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_cep_domicilio": {
+          "descricao": "CEP definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_logradouro_tb_cidadao_filtr": {
+          "descricao": "Versão normalizada do logradouro do Cadastro Individual do Cidadão, para otimização de buscas.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_bairro_tb_cidadao_filtro": {
+          "descricao": "Versão normalizada do bairro do Cadastro Individual do Cidadão, para otimização de buscas.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_logradouro_domicilio_filtro": {
+          "descricao": "Versão normalizada do logradouro do Cadastro Domiciliar e Territorial, para otimização de buscas.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_bairro_domicilio_filtro": {
+          "descricao": "Versão normalizada do bairro do Cadastro Domiciliar e Territorial, para otimização de buscas.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_cds_domicilio": {
+          "descricao": "Código identificador do domicílio vinculado, relacionado a co_seq_cds_domicilio da tb_cds_domicilio.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_localizacao_domicilio": {
+          "descricao": "Descrição da localização do domicílio vinculado, relacionada a ds_tipo_localizacao da tb_dim_tipo_localizacao.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_raca_cor": {
+          "descricao": "Nome da raça/cor do cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_tipo_endereco_tb_cidadao": {
+          "descricao": "Código do tipo de endereço definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_dsei_tb_cidadao": {
+          "descricao": "Nome do Distrito Sanitário Especial Indígena (DSEI) definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_polo_base_tb_cidadao": {
+          "descricao": "Nome do polo base definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_aldeia_tb_cidadao": {
+          "descricao": "Nome da aldeia definida no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_familia_tb_cidadao": {
+          "descricao": "Número da família definido no Cadastro Individual do Cidadão.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_tipo_endereco_domicilio": {
+          "descricao": "Código do tipo de endereço definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_dsei_domicilio": {
+          "descricao": "Nome do Distrito Sanitário Especial Indígena (DSEI) definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_polo_base_domicilio": {
+          "descricao": "Nome do polo base definido no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_aldeia_domicilio": {
+          "descricao": "Nome da aldeia definida no Cadastro Domiciliar e Territorial vinculado.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_unico_domicilio": {
+          "descricao": "Identificador único do domicílio vinculado no território, relacionado a co_unico_domicilio da tb_cds_domicilio. Nulo sem vínculo domiciliar.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Adicionado na 5.6.2."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1131 @@
+{
+  "schema_version": "6.0.2",
+  "tabelas": {
+    "tb_dim_procedimento": {
+      "descricao": "Armazena procedimentos da Tabela Unificada SIGTAP (referência LEDI) e códigos de ficha CDS, com hierarquia opcional via co_pai.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_procedimento": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_proced": {
+          "descricao": "Código do procedimento (pode aparecer como código SIGTAP ou código da ficha CDS; incluir ambos ao filtrar).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_proced": {
+          "descricao": "Descrição do procedimento.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_seq_dim_proced_ref_ab": {
+          "descricao": "Código do procedimento AB referenciado ao procedimento SIGTAP.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_pai": {
+          "descricao": "Auto-relacionamento para tb_dim_procedimento.co_seq_dim_procedimento (procedimento pai na hierarquia).",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro foi completado pelo reprocessamento noturno do DW com os dados do PEC.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "NULL = pendente de reprocessamento; 1 = válido após busca no PEC (ignorar NULL e 0 em relatórios oficiais)."
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação entre código e descrição do procedimento, sem acentos, usada em filtros.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_profissional": {
+      "descricao": "Armazena os profissionais de saúde que realizam registros no e-SUS APS PEC.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_profissional": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_cns": {
+          "descricao": "Cartão Nacional de Saúde (CNS) do profissional.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_profissional": {
+          "descricao": "Nome do profissional.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro foi completado pelo reprocessamento noturno do DW com os dados do PEC.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "NULL = pendente de reprocessamento; 1 = válido após busca no PEC (ignorar NULL e 0 em relatórios oficiais)."
+        },
+        "ds_filtro": {
+          "descricao": "Texto sem acentos para busca e filtro do profissional (a documentação Bridge 8.7.5 contém erro de cópia citando IBGE/município).",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_raca_cor": {
+      "descricao": "Armazena as opções de raça e cor do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_raca_cor": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da raça/cor.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ms": {
+          "descricao": "Número identificador do Ministério da Saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_raca_cor": {
+          "descricao": "Descrição da raça/cor.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação da raça/cor.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_racionalidade_saude": {
+      "descricao": "Armazena as racionalidades em saúde (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_racionalidade_saude": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da racionalidade em saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_racionalidade_saude": {
+          "descricao": "Nome da racionalidade em saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação da racionalidade em saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_sexo": {
+      "descricao": "Armazena o domínio de sexo do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_sexo": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do sexo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_sexo": {
+          "descricao": "Descrição do sexo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "sg_sexo": {
+          "descricao": "Sigla do sexo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação do sexo.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_situacao_problema": {
+      "descricao": "Armazena as situações de um problema ou condição na lista do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_situacao": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da situação do problema ou condição.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = ativo; 1 = latente."
+        },
+        "ds_situacao_problema": {
+          "descricao": "Descrição da situação do problema ou condição.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_situacao_trabalho": {
+      "descricao": "Armazena a situação do cidadão no mercado de trabalho (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_situacao_trabalho": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da situação no mercado de trabalho.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_situacao_trabalho": {
+          "descricao": "Descrição da situação no mercado de trabalho.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tempo": {
+      "descricao": "Armazena datas estruturadas do calendário para ligação com as tabelas fato.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tempo": {
+          "descricao": "Chave da data armazenada como inteiro no formato YYYYMMDD (ex.: 20260825). Filtrar diretamente com BETWEEN, sem TO_DATE no WHERE.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "dt_registro": {
+          "descricao": "Data no formato AAAA-MM-DD (tipo date).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_dia": {
+          "descricao": "Número do dia do mês.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_mes": {
+          "descricao": "Número do mês.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_ano": {
+          "descricao": "Número do ano.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dia_semana": {
+          "descricao": "Descrição do dia da semana.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tempo_morador_rua": {
+      "descricao": "Armazena o tempo em situação de rua do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tempo_morador_rua": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tempo em situação de rua.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_tempo_morador_rua": {
+          "descricao": "Descrição do tempo em situação de rua.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tempo_socioeducativo": {
+      "descricao": "Armazena os períodos de tempo de cumprimento de medida socioeducativa.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_tempo_socioeducativo": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tempo socioeducativo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tempo_socioeducativo": {
+          "descricao": "Descrição do tempo de cumprimento de medida socioeducativa.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_abastecimento_agua": {
+      "descricao": "Armazena os tipos de abastecimento de água do domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_abastec_agua": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de abastecimento de água.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_abastecimento_agua": {
+          "descricao": "Descrição do tipo de abastecimento de água.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_acesso_domicilio": {
+      "descricao": "Armazena os tipos de acesso ao domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_acesso_domicil": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de acesso ao domicílio.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_acesso_domicilio": {
+          "descricao": "Descrição do tipo de acesso ao domicílio.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_atendimento": {
+      "descricao": "Armazena os tipos de atendimento (referência LEDI), incluindo a opção \"Consultas\" e agrupamento hierárquico via co_dim_tipo_atendimento_pai. Os códigos variam entre versões: confirmar pela descrição antes de fixar listas.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_atendimento": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de atendimento (códigos podem variar entre versões).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_atendimento": {
+          "descricao": "Descrição do tipo de atendimento. Usada para distinguir demanda programada (agendada, cuidado continuado) de espontânea (escuta inicial/orientação, consulta no dia, urgência).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_dim_tipo_atendimento_pai": {
+          "descricao": "Auto-relacionamento para tb_dim_tipo_atendimento.co_seq_dim_tipo_atendimento usado no agrupamento hierárquico.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_atividade": {
+      "descricao": "Armazena os tipos de atividade coletiva (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_atividade": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de atividade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_atividade": {
+          "descricao": "Descrição do tipo de atividade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_categoria_tipo_atividade": {
+          "descricao": "Código da categoria do tipo de atividade (reunião ou ação de saúde).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_categoria_tipo_atividade": {
+          "descricao": "Descrição da categoria do tipo de atividade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_condicao_peso": {
+      "descricao": "Armazena as opções de autoavaliação do cidadão sobre o próprio peso (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_condicao_peso": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da condição de peso.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_tipo_condicao_peso": {
+          "descricao": "Descrição da condição de peso.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_consulta_odonto": {
+      "descricao": "Armazena os tipos de consulta odontológica (referência LEDI). Por compatibilidade, inclui \"Consulta de conclusão de tratamento\" e \"Não se aplica (NA)\".",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_cnsulta_odonto": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de consulta odontológica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_consulta_odonto": {
+          "descricao": "Descrição do tipo de consulta odontológica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_destino_lixo": {
+      "descricao": "Armazena os tipos de destino do lixo domiciliar (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_destino_lixo": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do destino do lixo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_destino_lixo": {
+          "descricao": "Descrição do destino do lixo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_domicilio": {
+      "descricao": "Armazena os tipos de domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_domicilio": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de domicílio.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_domicilio": {
+          "descricao": "Descrição do tipo de domicílio.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_elegibilidade": {
+      "descricao": "Armazena os tipos de elegibilidade para atenção domiciliar (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_elegibilidade": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de elegibilidade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_elegibilidade": {
+          "descricao": "Descrição do tipo de elegibilidade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_endereco": {
+      "descricao": "Armazena os tipos de endereço do domicílio.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_endereco": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de endereço.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_endereco": {
+          "descricao": "Descrição do tipo de endereço.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_escoamento_sanitar": {
+      "descricao": "Armazena as formas de escoamento do banheiro ou sanitário (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_escoamento_snt": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de escoamento sanitário.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_escoamento_sanitario": {
+          "descricao": "Descrição do tipo de escoamento sanitário.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_escolaridade": {
+      "descricao": "Armazena os níveis de escolaridade do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_escolaridade": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de escolaridade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_tipo_escolaridade": {
+          "descricao": "Descrição do tipo de escolaridade.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_ficha": {
+      "descricao": "Armazena os tipos de modelo de informação/ficha do PEC (referência LEDI). Inclui também \"AD resumo\" e \"ESUS PEC Atendimento\".",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_ficha": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de modelo de informação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_ficha": {
+          "descricao": "Descrição do tipo de modelo de informação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_glicemia": {
+      "descricao": "Armazena os momentos de coleta da glicemia capilar (referência TipoGlicemiaCapilar do LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_glicemia": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_glicemia": {
+          "descricao": "Descrição do tipo de glicemia capilar.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_glicemia_filtro": {
+          "descricao": "Descrição do tipo de glicemia capilar sem acentos, usada em filtros.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de glicemia capilar.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_imovel": {
+      "descricao": "Armazena os tipos de imóvel cadastrado ou visitado (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_imovel": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de imóvel.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_imovel": {
+          "descricao": "Descrição do tipo de imóvel.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_localizacao": {
+      "descricao": "Armazena os tipos de localização da moradia (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_localizacao": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de localização.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_localizacao": {
+          "descricao": "Descrição do tipo de localização.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_logradouro": {
+      "descricao": "Armazena os tipos de logradouro (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_logradouro": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de logradouro.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_logradouro": {
+          "descricao": "Descrição do tipo de logradouro.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_material_parede": {
+      "descricao": "Armazena o material predominante das paredes externas do domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_material_pared": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de material das paredes.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_material_parede": {
+          "descricao": "Descrição do tipo de material das paredes.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_orientacao_sexual": {
+      "descricao": "Armazena as opções de orientação sexual do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_orientacao_sxl": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da orientação sexual.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_tipo_orientacao_sexual": {
+          "descricao": "Descrição da orientação sexual.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_origem": {
+      "descricao": "Armazena o sistema de origem que gerou o registro (tabela complementar do DW, fora do LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_origem": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de origem.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "- = Não informado; 0 = Offline (CDS Offline); 1 = Online (CDS Online); 2 = PEC (e-SUS APS PEC); 3 = Externo (importado via LEDI); 4 = Android_ACS (e-SUS Território); 5 = Android_AC (e-SUS Atividade Coletiva); 6 = APP_VACINACAO (e-SUS Vacinação)."
+        },
+        "no_tipo_origem": {
+          "descricao": "Nome do tipo de origem.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_origem_dado_transp": {
+      "descricao": "Armazena a forma como o dado foi registrado ou transportado para a base (tabela complementar do DW, fora do LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tp_orgm_dado_transp": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de origem do dado transportado.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "- = Não informado; 1 = Criado local; 2 = Recebido online (outro PEC); 3 = Importado de arquivo (zip LEDI); 4 = Originado em versão anterior à 1.3.00; 5 = ACS (e-SUS Território); 6 = AC (e-SUS Atividade Coletiva); 7 = e-SUS Vacinação; 8 = Recebido online externo (API LEDI)."
+        },
+        "no_tipo_origem_dado_transp": {
+          "descricao": "Nome do tipo de origem do dado transportado.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_origem_energ_elet": {
+      "descricao": "Armazena os tipos de origem de energia elétrica do domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tp_org_energia_elet": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de origem de energia elétrica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_origem_energia_eletric": {
+          "descricao": "Descrição do tipo de origem de energia elétrica.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_parentesco": {
+      "descricao": "Armazena as relações de parentesco com o responsável familiar (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_parentesco": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de parentesco.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_parentesco": {
+          "descricao": "Descrição do tipo de parentesco.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_participacao_atend": {
+      "descricao": "Dimensão da forma de participação no atendimento (referenciada por tb_fat_atendimento_individual e tb_fat_atendimento_odonto). Não consta na documentação de dimensões do Bridge 8.7.5.",
+      "fonte": "inferida",
+      "colunas": {
+        "co_seq_dim_tp_particip_atend": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador do tipo/forma de participação no atendimento.",
+          "fonte": "inferida"
+        },
+        "no_tipo_participacao_atend": {
+          "descricao": "Nome descritivo da forma de participação no atendimento.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_tipo_posse_terra": {
+      "descricao": "Armazena as condições de posse e uso da terra em área de produção rural (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_posse_terra": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de posse da terra.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_posse_terra": {
+          "descricao": "Descrição do tipo de posse da terra.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_renda_familiar": {
+      "descricao": "Armazena as faixas de renda familiar em salários mínimos (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_renda_familiar": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da faixa de renda familiar.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_renda_familiar": {
+          "descricao": "Descrição da faixa de renda familiar.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_saida_cadastro": {
+      "descricao": "Armazena os motivos de saída do cidadão do cadastro (referência LEDI). Filtrar a saída somente depois de selecionar a ficha individual mais recente.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_saida_cadastro": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do motivo de saída do cadastro.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_dim_tipo_saida_cadastro": {
+          "descricao": "Descrição do motivo de saída do cadastro.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_sanguineo": {
+      "descricao": "Armazena os tipos sanguíneos do cidadão (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_sanguineo": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo sanguíneo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_tipo_sanguineo": {
+          "descricao": "Nome do tipo sanguíneo.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_situacao_moradia": {
+      "descricao": "Armazena os tipos de situação de moradia e posse da terra (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_situacao_morad": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da situação de moradia.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_situacao_moradia": {
+          "descricao": "Descrição da situação de moradia.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_socioeducativo": {
+      "descricao": "Armazena os tipos de medida socioeducativa aplicada ao cidadão.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_tipo_socioeducativo": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de medida socioeducativa.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_socioeducativo": {
+          "descricao": "Descrição do tipo de medida socioeducativa.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_tipo_tratamento_agua": {
+      "descricao": "Armazena os tipos de tratamento da água para consumo no domicílio (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_tipo_tratament_agua": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do tipo de tratamento da água.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_tipo_tratamento_agua": {
+          "descricao": "Descrição do tipo de tratamento da água.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_turno": {
+      "descricao": "Armazena os turnos do atendimento (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_turno": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do turno.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_turno": {
+          "descricao": "Descrição do turno.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_uf": {
+      "descricao": "Armazena as Unidades Federativas do Brasil (dados importados do IBGE).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_uf": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_identificador": {
+          "descricao": "Identificador textual da UF.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_uf": {
+          "descricao": "Nome da UF.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "sg_uf": {
+          "descricao": "Sigla da UF.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_dim_pais": {
+          "descricao": "Chave estrangeira para tb_dim_pais.co_seq_dim_pais (país ao qual a UF pertence).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Nome da UF sem acentos, usado em filtros.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_unidade_saude": {
+      "descricao": "Armazena os estabelecimentos/unidades de saúde importados do CNES.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_unidade_saude": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_cnes": {
+          "descricao": "Número do Cadastro Nacional de Estabelecimentos de Saúde (CNES).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_unidade_saude": {
+          "descricao": "Nome da unidade de saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_bairro": {
+          "descricao": "Nome do bairro da unidade de saúde.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro foi completado pelo reprocessamento noturno do DW com os dados do PEC.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "NULL = pendente de reprocessamento; 1 = válido após busca no PEC (ignorar NULL e 0 em relatórios oficiais)."
+        },
+        "ds_filtro": {
+          "descricao": "Concatenação de campos para busca, sem acentos.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_via_adm_vacina": {
+      "descricao": "Armazena as vias de administração de imunobiológicos/vacinas (referência LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_via_adm_vacina": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da via de administração.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_via_adm": {
+          "descricao": "Descrição da via de administração.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação da via de administração.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_via_administracao": {
+      "descricao": "Armazena as vias de administração de medicamentos (referência viaAdministracao do LEDI).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_via_administracao": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da via de administração.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_via_administracao": {
+          "descricao": "Nome/descrição da via de administração (no Bridge 8.7.5 aparece grafada como ds_via_administracao).",
+          "fonte": "inferida"
+        },
+        "no_via_administracao_filtro": {
+          "descricao": "Nome da via de administração sem acentos, usado em filtros.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_ordem": {
+          "descricao": "Código para ordenação.",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_vinculacao_equipes": {
+      "descricao": "Armazena os vínculos entre equipe principal e equipe vinculada (no esquema 6.0.2 contém apenas as chaves, sem nu_ine_* nem st_registro_valido citados no Bridge 8.7.5).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_vinculacao_equipes": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_dim_equipe_principal": {
+          "descricao": "Chave estrangeira para tb_dim_equipe.co_seq_dim_equipe (equipe principal).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "co_dim_equipe_vinculada": {
+          "descricao": "Chave estrangeira para tb_dim_equipe.co_seq_dim_equipe (equipe vinculada).",
+          "fonte": "oficial_bridge_8.7.5"
+        }
+      }
+    },
+    "tb_dim_zika_tipo_exame": {
+      "descricao": "Dimensão de tipos de exame relacionados à investigação de Zika/microcefalia. Não consta na documentação de dimensões do Bridge 8.7.5.",
+      "fonte": "inferida",
+      "colunas": {
+        "co_seq_dim_zika_tipo_exame": {
+          "descricao": "Código de identificação sequencial.",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador do tipo de exame de Zika/microcefalia.",
+          "fonte": "inferida"
+        },
+        "no_zika_tipo_exame": {
+          "descricao": "Nome descritivo do tipo de exame.",
+          "fonte": "inferida"
+        },
+        "no_zika_tipo_exame_filtro": {
+          "descricao": "Nome do tipo de exame sem acentos, usado em filtros.",
+          "fonte": "inferida"
+        }
+      }
+    }
+  }
+}

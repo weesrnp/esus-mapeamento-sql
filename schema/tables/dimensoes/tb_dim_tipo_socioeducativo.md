@@ -2,12 +2,18 @@
 
 Tipo: tabela  
 Grupo: dimensoes  
-Colunas: 3
+Colunas: 3  
+Fonte: `oficial` (`oficial_bridge_8.7.5`)
 
-| # | Coluna | Tipo | Obrigatória | Chave |
-|--:|---|---|:-:|---|
-| 1 | `co_seq_tipo_socioeducativo` | `bigint` | sim | PK |
-| 2 | `nu_identificador` | `character varying(5)` | não |  |
-| 3 | `ds_tipo_socioeducativo` | `character varying(100)` | sim |  |
+> Armazena os tipos de medida socioeducativa aplicada ao cidadão.
+
+| # | Coluna | Tipo | Obrigatória | Chave | Descrição | Valores / Notas | Fonte |
+|--:|---|---|:-:|---|---|---|---|
+| 1 | `co_seq_tipo_socioeducativo` | `bigint` | sim | PK | Código de identificação sequencial. |  | `oficial` |
+| 2 | `nu_identificador` | `character varying(5)` | não |  | Número identificador do tipo de medida socioeducativa. |  | `oficial` |
+| 3 | `ds_tipo_socioeducativo` | `character varying(100)` | sim |  | Descrição do tipo de medida socioeducativa. |  | `oficial` |
 
 Referenciada por: `tb_fat_cad_individual`
+
+---
+Legenda de `Fonte`: `oficial` = `oficial_bridge_8.7.5` (documentação oficial do DW Bridge/UFSC 8.7.5) · `campo` = `nota_campo_pec_6.0.2` (regra confirmada em campo no PEC 6.0.2) · `inferida` = descrição inferida pelo nome, tipo ou uso no esquema.

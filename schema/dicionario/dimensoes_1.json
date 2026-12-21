@@ -1,0 +1,1203 @@
+{
+  "schema_version": "6.0.2",
+  "tabelas": {
+    "tb_dim_agrupador_filtro": {
+      "descricao": "Tabela de dimensão de agrupadores de filtro usada para organizar filtros e agrupamentos dos relatórios do PEC.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_agrupador_filtro": {
+          "descricao": "Chave primária sequencial da dimensão de agrupador de filtro.",
+          "fonte": "inferida"
+        },
+        "co_dim_municipio": {
+          "descricao": "Referência lógica ao código da dimensão de município (tb_dim_municipio), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "co_dim_unidade_saude": {
+          "descricao": "Referência lógica ao código da dimensão de unidade de saúde (tb_dim_unidade_saude), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "co_dim_equipe": {
+          "descricao": "Referência lógica ao código da dimensão de equipe (tb_dim_equipe), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "co_dim_profissional": {
+          "descricao": "Referência lógica ao código da dimensão de profissional (tb_dim_profissional), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "co_dim_cbo": {
+          "descricao": "Referência lógica ao código da dimensão de CBO (tb_dim_cbo), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "nu_micro_area": {
+          "descricao": "Número ou código da microárea associada ao agrupador de filtro (ex.: 'FA' para fora de área quando aplicável).",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_aldeia": {
+      "descricao": "Tabela de dimensão de aldeias indígenas, vinculada aos polos base e referenciada pelo cadastro domiciliar.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_aldeia": {
+          "descricao": "Chave primária sequencial da dimensão de aldeia indígena.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador da aldeia.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_aldeia": {
+          "descricao": "Nome da aldeia indígena.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_dim_polo_base": {
+          "descricao": "Chave estrangeira para tb_dim_polo_base (polo base ao qual a aldeia está vinculada).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_aleitamento": {
+      "descricao": "Tabela de dimensão de tipos de aleitamento materno registrada nos atendimentos individuais.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_aleitamento": {
+          "descricao": "Chave primária sequencial da dimensão de aleitamento materno.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do tipo de aleitamento materno.",
+          "fonte": "inferida"
+        },
+        "ds_aleitamento": {
+          "descricao": "Descrição do tipo de aleitamento materno.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do item em listagens e relatórios.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_catmat": {
+      "descricao": "Tabela de dimensão de medicamentos padronizados pelo CATMAT, referenciada nas prescrições de atendimentos individuais e odontológicos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_catmat": {
+          "descricao": "Chave primária sequencial da dimensão de medicamentos CATMAT.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_catmat": {
+          "descricao": "Código CATMAT do medicamento.",
+          "fonte": "inferida"
+        },
+        "no_principio_ativo": {
+          "descricao": "Nome do princípio ativo do medicamento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_concentracao": {
+          "descricao": "Descrição da concentração na qual o medicamento é distribuído.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_unidade_fornecimento": {
+          "descricao": "Descrição da unidade de fornecimento do medicamento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_dim_forma_farmaceutica": {
+          "descricao": "Chave estrangeira para tb_dim_forma_farmaceutica (forma farmacêutica do medicamento).",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_cbo": {
+      "descricao": "Tabela de dimensão da Classificação Brasileira de Ocupações (CBO), amplamente referenciada pelos fatos clínicos, odontológicos, visitas e procedimentos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_cbo": {
+          "descricao": "Chave primária sequencial da dimensão de CBO.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_cbo": {
+          "descricao": "Código numérico CBO com até 6 dígitos (ex.: '515105' ACS, '322255' TACS, prefixos '2251'/'2252'/'2253'/'2231' médicos, '2235' enfermeiros, '2232'/'3224' saúde bucal).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "Verificar vigência de portaria ao filtrar ocupações para indicadores"
+        },
+        "no_cbo": {
+          "descricao": "Nome/descrição da ocupação CBO.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_ciap": {
+      "descricao": "Tabela de dimensão da Classificação Internacional de Atenção Primária (CIAP-2), usada para problemas/condições e encaminhamentos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_ciap": {
+          "descricao": "Chave primária sequencial da dimensão de CIAP-2.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_ciap": {
+          "descricao": "Código CIAP-2 (ex.: 'K86', 'K87', 'T90', 'A28', 'P70', 'P20').",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_ciap": {
+          "descricao": "Descrição do problema, queixa ou motivo de consulta no CIAP-2.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_cid": {
+      "descricao": "Tabela de dimensão da Classificação Internacional de Doenças (CID-10), usada para problemas/condições, encaminhamentos e atenção domiciliar.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_cid": {
+          "descricao": "Chave primária sequencial da dimensão de CID-10.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_cid": {
+          "descricao": "Código CID-10 gravado sem ponto (ex.: 'E110', não 'E11.0').",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_cid": {
+          "descricao": "Descrição da doença ou condição na CID-10.",
+          "fonte": "inferida"
+        },
+        "st_ativo": {
+          "descricao": "Indicador de código CID-10 ativo para uso.",
+          "fonte": "inferida",
+          "valores": "0 = inativo; 1 = ativo"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_cidadao_pec_grupo": {
+      "descricao": "Tabela de dimensão de referências de cadastro de um mesmo cidadão, agrupando chaves equivalentes no DW.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_cidadao_pec_grupo": {
+          "descricao": "Chave primária sequencial do agrupamento de referências de cidadão.",
+          "fonte": "inferida"
+        },
+        "co_identificacao": {
+          "descricao": "Valor da chave ou identificador usado para correlacionar registros de um mesmo cidadão.",
+          "fonte": "inferida"
+        },
+        "tp_identificacao": {
+          "descricao": "Tipo do identificador armazenado em co_identificacao (ex.: CPF, CNS ou chave interna).",
+          "fonte": "inferida"
+        },
+        "co_fat_cidadao_pec": {
+          "descricao": "Chave estrangeira para tb_fat_cidadao_pec (registro de cidadão no DW).",
+          "fonte": "inferida"
+        },
+        "co_cidadao": {
+          "descricao": "Código do cidadão na base transacional (tb_cidadao), sem FK declarada no esquema.",
+          "fonte": "inferida"
+        },
+        "co_cidadao_master": {
+          "descricao": "Código do cidadão mestre consolidado em casos de unificação/deduplicação.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_classificacao_risc_enc": {
+      "descricao": "Tabela de dimensão de classificação de risco de encaminhamentos em atendimentos individuais e odontológicos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_classific_risc_enc": {
+          "descricao": "Chave primária sequencial da dimensão de classificação de risco de encaminhamento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da classificação de risco no domínio de origem.",
+          "fonte": "inferida"
+        },
+        "co_classificacao_risco": {
+          "descricao": "Código numérico da classificação de risco no PEC.",
+          "fonte": "inferida"
+        },
+        "no_classificacao_risco": {
+          "descricao": "Nome da classificação de risco do encaminhamento (observação: o comentário nativo do PEC 6.0.2 nesta coluna está incorreto por cópia de forma farmacêutica).",
+          "fonte": "inferida"
+        },
+        "no_classificacao_risco_filtro": {
+          "descricao": "Texto normalizado da classificação de risco para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_condicao_maternal": {
+      "descricao": "Tabela de dimensão de condição maternal (ex.: gestante, puérpera, não gestante) referenciada na fato de vacinação.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_condicao_maternal": {
+          "descricao": "Chave primária sequencial da dimensão de condição maternal.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador único da condição maternal.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_condicao": {
+          "descricao": "Descrição da condição maternal.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição da condição maternal.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_conduta_ad": {
+      "descricao": "Tabela de dimensão de condutas do Atendimento Domiciliar (AD), referenciada em tb_fat_atendimento_domiciliar.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_conduta_ad": {
+          "descricao": "Chave primária sequencial da dimensão de conduta de atenção domiciliar.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da conduta de atenção domiciliar.",
+          "fonte": "inferida"
+        },
+        "ds_conduta_ad": {
+          "descricao": "Descrição da conduta tomada no atendimento domiciliar.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_conduta_cuidado": {
+      "descricao": "Tabela de dimensão de condutas do Cuidado Compartilhado, criada para contextualizar tb_fat_cuidado_compartilhado.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_conduta_cuidado": {
+          "descricao": "Chave primária sequencial da dimensão de conduta do cuidado compartilhado.",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da conduta do cuidado compartilhado.",
+          "fonte": "inferida"
+        },
+        "ds_conduta_cuidado": {
+          "descricao": "Descrição da conduta ou evolução registrada no cuidado compartilhado.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_cuidador": {
+      "descricao": "Tabela de dimensão de tipo de cuidador referenciada na avaliação de elegibilidade para atenção domiciliar.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_cuidador": {
+          "descricao": "Chave primária sequencial da dimensão de cuidador.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do tipo de cuidador.",
+          "fonte": "inferida"
+        },
+        "ds_cuidador": {
+          "descricao": "Descrição do tipo de cuidador.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_desfecho_visita": {
+      "descricao": "Tabela de dimensão de desfecho de visitas domiciliares e territoriais (tb_fat_visita_domiciliar).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_desfecho_visita": {
+          "descricao": "Chave primária sequencial da dimensão de desfecho de visita.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "O id pode variar entre versões; em consultas analíticas recomenda-se filtrar por ds_desfecho_visita (ex.: lower(ds_desfecho_visita) ~ 'realizad')"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do desfecho da visita.",
+          "fonte": "inferida"
+        },
+        "ds_desfecho_visita": {
+          "descricao": "Descrição do desfecho da visita (ex.: visita realizada, recusada, ausente).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_dose_frequencia": {
+      "descricao": "Tabela de dimensão de tipos de periodicidade/frequência da dose na prescrição de medicamentos (atendimento individual e odontológico).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_dose_frequencia": {
+          "descricao": "Chave primária sequencial da dimensão de frequência da dose.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do tipo de frequência da dose.",
+          "fonte": "inferida"
+        },
+        "no_dose_frequencia": {
+          "descricao": "Nome da frequência/periodicidade da dose (observação: o comentário nativo do PEC 6.0.2 nesta coluna está incorreto por cópia de forma farmacêutica).",
+          "fonte": "inferida"
+        },
+        "no_dose_frequencia_filtro": {
+          "descricao": "Texto normalizado da frequência da dose para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_dose_frequencia_medida": {
+      "descricao": "Tabela de dimensão de periodicidade/unidade de medida da frequência da dose na prescrição de medicamentos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_dose_frequencia_med": {
+          "descricao": "Chave primária sequencial da dimensão de medida da frequência da dose.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da medida de frequência da dose.",
+          "fonte": "inferida"
+        },
+        "no_dose_frequencia_medida": {
+          "descricao": "Nome da unidade/periodicidade de medida da dose (observação: o comentário nativo do PEC 6.0.2 nesta coluna está incorreto por cópia de forma farmacêutica).",
+          "fonte": "inferida"
+        },
+        "no_dose_frequencia_medida_filt": {
+          "descricao": "Texto normalizado da medida de frequência da dose para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_dose_imunobiologico": {
+      "descricao": "Tabela de dimensão de dose de imunobiológico (ex.: D1, D2, D3, DU, reforço), referenciada por tb_fat_vacinacao_vacina e desnormalizada em tb_mrt_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_dose_imunobiologico": {
+          "descricao": "Chave primária sequencial da dimensão de dose de imunobiológico.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da dose no domínio de origem/SI-PNI.",
+          "fonte": "inferida"
+        },
+        "sg_dose_imunobiologico": {
+          "descricao": "Sigla da dose de imunobiológico (ex.: 'D1', 'D2', 'D3').",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_dose_imunobiologico": {
+          "descricao": "Nome completo da dose de imunobiológico (desnormalizado em tb_mrt_vacina.no_dose).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        },
+        "nu_ordem": {
+          "descricao": "Ordem numérica da dose para ordenação na exibição (desnormalizada em tb_mrt_vacina.nu_ordem_dose).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_apresentacao_dose": {
+          "descricao": "Rótulo de apresentação da dose na interface e relatórios.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_dsei": {
+      "descricao": "Tabela de dimensão de Distritos Sanitários Especiais Indígenas (DSEI), hierarquicamente superior a tb_dim_polo_base.",
+      "fonte": "nota_campo_pec_6.0.2",
+      "colunas": {
+        "co_seq_dim_dsei": {
+          "descricao": "Chave primária sequencial da dimensão de DSEI.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do DSEI.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_dsei": {
+          "descricao": "Nome do Distrito Sanitário Especial Indígena (DSEI).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_duracao_tratamento_med": {
+      "descricao": "Tabela de dimensão de unidade de medida da duração do tratamento medicamentoso (prescrições individuais e odontológicas).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_duracao_trat_med": {
+          "descricao": "Chave primária sequencial da dimensão de medida da duração do tratamento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da unidade de duração do tratamento.",
+          "fonte": "inferida"
+        },
+        "nu_duracao_tratamento_med": {
+          "descricao": "Código numérico da unidade de medida da duração do tratamento.",
+          "fonte": "inferida"
+        },
+        "no_duracao_tratamento_med": {
+          "descricao": "Nome da unidade de duração do tratamento (observação: o comentário nativo do PEC 6.0.2 nesta coluna está incorreto por cópia de forma farmacêutica).",
+          "fonte": "inferida"
+        },
+        "no_duracao_tratamento_med_filt": {
+          "descricao": "Texto normalizado da unidade de duração para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_equipe": {
+      "descricao": "Tabela de dimensão de equipes de saúde (identificadas por INE), amplamente referenciada nas tabelas fato e em tb_dim_vinculacao_equipes.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_equipe": {
+          "descricao": "Chave primária sequencial da dimensão de equipe.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_ine": {
+          "descricao": "Identificador Nacional de Equipe (INE); tratar sempre como texto para preservar zeros à esquerda.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_equipe": {
+          "descricao": "Nome da equipe de saúde.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro foi validado no ETL noturno (entra como NULL na carga inicial e vira 1 após processamento; ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido; 1 = válido; NULL = carga em duas fases pendente"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_especialidade": {
+      "descricao": "Tabela de dimensão de especialidades para encaminhamentos em atendimentos individuais e odontológicos.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_especialidade": {
+          "descricao": "Chave primária sequencial da dimensão de especialidade.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_especialidade": {
+          "descricao": "Descrição da especialidade.",
+          "fonte": "inferida"
+        },
+        "ds_especialidade_filtro": {
+          "descricao": "Texto normalizado da especialidade para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "co_especialidade": {
+          "descricao": "Código da especialidade.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_estado_civil": {
+      "descricao": "Tabela de dimensão de estado civil do cidadão, referenciada em tb_fat_cad_individual.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_estado_civil": {
+          "descricao": "Chave primária sequencial da dimensão de estado civil (observação: o comentário nativo do PEC 6.0.2 nesta coluna menciona incorretamente 'tipo sanguíneo').",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do estado civil.",
+          "fonte": "inferida"
+        },
+        "no_estado_civil": {
+          "descricao": "Descrição do estado civil.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_estrategia_vacinacao": {
+      "descricao": "Tabela de dimensão de estratégia de vacinação (ex.: rotina, campanha, bloqueio), referenciada em tb_fat_vacinacao_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_estrategia_vacnacao": {
+          "descricao": "Chave primária sequencial da dimensão de estratégia de vacinação.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da estratégia de vacinação.",
+          "fonte": "inferida"
+        },
+        "nu_estrategia_vacinacao": {
+          "descricao": "Código da estratégia de vacinação no domínio de origem.",
+          "fonte": "inferida"
+        },
+        "no_estrategia_vacinacao": {
+          "descricao": "Nome/descrição da estratégia de vacinação.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_etnia": {
+      "descricao": "Tabela de dimensão de etnias indígenas, referenciada no cadastro individual e na avaliação de elegibilidade.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_etnia": {
+          "descricao": "Chave primária sequencial da dimensão de etnia.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da etnia.",
+          "fonte": "inferida"
+        },
+        "no_etnia": {
+          "descricao": "Nome da etnia.",
+          "fonte": "inferida"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_faixa_etaria": {
+      "descricao": "Tabela de dimensão de faixas etárias usada em 13 tabelas fato para estratificação demográfica nos relatórios do PEC.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_faixa_etaria": {
+          "descricao": "Chave primária sequencial da dimensão de faixa etária.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW; não confundir com nu_identificador)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da faixa etária conforme Anexo 1 da documentação oficial do DW.",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "'-' = Não informado; 1 = Menos de 01 ano; 2 = 01 ano; 3 = 02 anos; 4 = 03 anos; 5 = 04 anos; 6 = 05 a 09 anos; 7 = 10 a 14 anos; 8 = 15 a 19 anos; 9 = 20 a 24 anos; 10 = 25 a 29 anos; 11 = 30 a 34 anos; 12 = 35 a 39 anos; 13 = 40 a 44 anos; 14 = 45 a 49 anos; 15 = 50 a 54 anos; 16 = 55 a 59 anos; 17 = 60 a 64 anos; 18 = 65 a 69 anos; 19 = 70 a 74 anos; 20 = 75 a 79 anos; 21 = 80 anos ou mais"
+        },
+        "ds_faixa_etaria": {
+          "descricao": "Descrição textual da faixa etária.",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        },
+        "nu_faixa_inicial_anos": {
+          "descricao": "Limite inferior da faixa etária em anos completos.",
+          "fonte": "inferida"
+        },
+        "nu_faixa_final_anos": {
+          "descricao": "Limite superior da faixa etária em anos completos.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_forma_farmaceutica": {
+      "descricao": "Tabela de dimensão de formas farmacêuticas, referenciada por tb_dim_catmat.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_forma_farmaceutica": {
+          "descricao": "Chave primária sequencial da dimensão de forma farmacêutica.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_forma_farmaceutica": {
+          "descricao": "Código da forma farmacêutica no PEC.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_forma_farmaceutica": {
+          "descricao": "Nome da forma farmacêutica.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_forma_farmaceutica_filtro": {
+          "descricao": "Texto normalizado da forma farmacêutica para busca e filtro.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_frequencia_alimentacao": {
+      "descricao": "Tabela de dimensão de frequência de alimentação diária (cadastro individual / situação de rua).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_frequencia_aliment": {
+          "descricao": "Chave primária sequencial da dimensão de frequência de alimentação.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da frequência de alimentação.",
+          "fonte": "inferida"
+        },
+        "ds_dim_frequencia_alimentacao": {
+          "descricao": "Descrição da frequência de alimentação (quantas vezes se alimenta ao dia).",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_grau_vulnerabilidade": {
+      "descricao": "Tabela de dimensão de graus de vulnerabilidade do IVCF-20, referenciada em tb_fat_ivcf.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_grau_vulnerabilidad": {
+          "descricao": "Chave primária sequencial da dimensão de grau de vulnerabilidade (IVCF-20).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador único do grau de vulnerabilidade.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_grau": {
+          "descricao": "Descrição do grau de vulnerabilidade do IVCF-20.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_grupo_atendimento": {
+      "descricao": "Tabela de dimensão de grupo de atendimento prioritário/alvo para vacinação, referenciada em tb_fat_vacinacao_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_grupo_atendimento": {
+          "descricao": "Chave primária sequencial da dimensão de grupo de atendimento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do grupo de atendimento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_grupo_atendimento": {
+          "descricao": "Descrição do grupo de atendimento.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_grupo_cbo": {
+      "descricao": "Tabela de dimensão de grupos de CBO usada para agrupar ocupações nos relatórios do PEC.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_grupo_cbo": {
+          "descricao": "Chave primária sequencial da dimensão de grupo de CBO.",
+          "fonte": "inferida"
+        },
+        "nu_grupo_cbo": {
+          "descricao": "Código identificador do grupo de CBO.",
+          "fonte": "inferida"
+        },
+        "ds_grupo_cbo": {
+          "descricao": "Descrição do grupo de ocupações CBO.",
+          "fonte": "inferida"
+        },
+        "co_dim_cbo": {
+          "descricao": "Chave estrangeira para tb_dim_cbo (ocupação pertencente ao grupo).",
+          "fonte": "inferida"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_identidade_genero": {
+      "descricao": "Tabela de dimensão de identidade de gênero, referenciada no cadastro individual e em tb_fat_cidadao_pec.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_identidade_genero": {
+          "descricao": "Chave primária sequencial da dimensão de identidade de gênero.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da identidade de gênero.",
+          "fonte": "inferida"
+        },
+        "ds_identidade_genero": {
+          "descricao": "Descrição da identidade de gênero.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_imunobiologico": {
+      "descricao": "Tabela de dimensão de imunobiológicos (vacinas e soros), referenciada em tb_fat_vacinacao_vacina e desnormalizada em tb_mrt_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_imunobiologico": {
+          "descricao": "Chave primária sequencial da dimensão de imunobiológico (não confundir com nu_identificador do SI-PNI).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "Ex.: co_seq 57 corresponde à vacina de dengue, enquanto dTpa adulto tem nu_identificador = '57' (co_seq 9)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do imunobiológico no SI-PNI (desnormalizado em tb_mrt_vacina.nu_identificador_imuno).",
+          "fonte": "oficial_bridge_8.7.5",
+          "valores": "Ex.: '42' = Pentavalente; '22' = VIP; '26' = Pneumo 10; '57' = dTpa adulto"
+        },
+        "sg_imunobiologico": {
+          "descricao": "Sigla do imunobiológico (desnormalizada em tb_mrt_vacina.sg_imunobiologico).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "no_imunobiologico": {
+          "descricao": "Nome completo do imunobiológico (desnormalizado em tb_mrt_vacina.no_imunobiologico).",
+          "fonte": "oficial_bridge_8.7.5"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_imunobiologico_fabrcnt": {
+      "descricao": "Tabela de dimensão de fabricantes de imunobiológicos, referenciada em tb_fat_vacinacao_vacina.",
+      "fonte": "nota_campo_pec_6.0.2",
+      "colunas": {
+        "co_seq_dim_imunobiol_fabrc": {
+          "descricao": "Chave primária sequencial da dimensão de fabricante de imunobiológico.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_fabricante": {
+          "descricao": "Nome do fabricante informado na vacinação.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_filtro": {
+          "descricao": "Nome do fabricante normalizado para busca e deduplicação.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_rnds": {
+          "descricao": "Código do fabricante na RNDS.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "sg_fabricante": {
+          "descricao": "Sigla do fabricante.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "sg_fabricante_filtro": {
+          "descricao": "Sigla do fabricante normalizada para filtro.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_inep": {
+      "descricao": "Tabela de dimensão de estabelecimentos de ensino do INEP, referenciada em tb_fat_atividade_coletiva (ex.: ações do PSE).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_inep": {
+          "descricao": "Chave primária sequencial da dimensão de estabelecimento INEP.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Código INEP do estabelecimento (pode ou não corresponder a estabelecimento cadastrado no sistema).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "no_estabelecimento": {
+          "descricao": "Nome/descrição do estabelecimento de ensino.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o estabelecimento está cadastrado no sistema.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = não; 1 = sim"
+        }
+      }
+    },
+    "tb_dim_just_nao_possui_cpf": {
+      "descricao": "Tabela de dimensão de justificativas de ausência de CPF do cidadão, referenciada em 11 tabelas fato.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_just_nao_possui_cpf": {
+          "descricao": "Chave primária sequencial da dimensão de justificativa de ausência de CPF (observação: o comentário nativo do PEC 6.0.2 nesta coluna menciona incorretamente 'tipo sanguíneo').",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da justificativa de ausência de CPF.",
+          "fonte": "inferida"
+        },
+        "no_justifica_nao_possui_cpf": {
+          "descricao": "Descrição da justificativa pela qual o cidadão não possui CPF.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_local_apl_vacina": {
+      "descricao": "Tabela de dimensão de locais anatômicos de aplicação da vacina, referenciada em tb_fat_vacinacao_vacina.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_local_apl_vacina": {
+          "descricao": "Chave primária sequencial da dimensão de local de aplicação de vacina.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador único do local de aplicação.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_local_apl_vacina": {
+          "descricao": "Descrição do local anatômico de aplicação da vacina.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do local de aplicação.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_local_atendimento": {
+      "descricao": "Tabela de dimensão de locais de atendimento (ex.: UBS, domicílio, escola), referenciada em 7 tabelas fato.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_local_atendimento": {
+          "descricao": "Chave primária sequencial da dimensão de local de atendimento.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do local de atendimento.",
+          "fonte": "inferida"
+        },
+        "ds_local_atendimento": {
+          "descricao": "Descrição do local onde ocorreu o atendimento.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_mchat_risco": {
+      "descricao": "Tabela de dimensão de classificação de risco do instrumento M-CHAT (triagem de desenvolvimento infantil/TEA).",
+      "fonte": "nota_campo_pec_6.0.2",
+      "colunas": {
+        "co_seq_dim_mchat_risco": {
+          "descricao": "Chave primária sequencial da dimensão de risco do M-CHAT.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Identificador único da faixa/categoria de risco do M-CHAT.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_risco": {
+          "descricao": "Descrição do nível de risco do M-CHAT.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_modalidade_ad": {
+      "descricao": "Tabela de dimensão de modalidades de Atenção Domiciliar (AD1, AD2, AD3), referenciada em atendimento domiciliar, individual e elegibilidade.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_modalidade_ad": {
+          "descricao": "Chave primária sequencial da dimensão de modalidade AD.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da modalidade de atenção domiciliar.",
+          "fonte": "inferida"
+        },
+        "ds_modalidade_ad": {
+          "descricao": "Descrição da modalidade de atenção domiciliar.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_municipio": {
+      "descricao": "Tabela de dimensão de municípios brasileiros (IBGE), referenciada em 47 tabelas fato.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_municipio": {
+          "descricao": "Chave primária sequencial da dimensão de município.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "no_municipio": {
+          "descricao": "Nome do município.",
+          "fonte": "inferida"
+        },
+        "co_ibge": {
+          "descricao": "Código IBGE do município.",
+          "fonte": "inferida"
+        },
+        "co_dim_uf": {
+          "descricao": "Chave estrangeira para tb_dim_uf (unidade federativa do município).",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_nacionalidade": {
+      "descricao": "Tabela de dimensão de nacionalidade do cidadão (brasileira, naturalizado, estrangeiro), referenciada no cadastro individual e elegibilidade.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_nacionalidade": {
+          "descricao": "Chave primária sequencial da dimensão de nacionalidade.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "co_nacionalidade": {
+          "descricao": "Código curto da nacionalidade.",
+          "fonte": "inferida"
+        },
+        "no_identificador": {
+          "descricao": "Identificador textual da nacionalidade.",
+          "fonte": "inferida"
+        },
+        "ds_nacionalidade": {
+          "descricao": "Descrição da nacionalidade.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_pais": {
+      "descricao": "Tabela de dimensão de países (códigos CADSUS), referenciada por tb_dim_uf, cadastro individual e avaliação de elegibilidade.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_pais": {
+          "descricao": "Chave primária sequencial da dimensão de país.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "no_pais": {
+          "descricao": "Nome do país.",
+          "fonte": "inferida"
+        },
+        "co_cadsus": {
+          "descricao": "Código do país na tabela de domínio do CADSUS.",
+          "fonte": "inferida"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        },
+        "ds_filtro": {
+          "descricao": "Texto normalizado para busca e filtro nos relatórios do PEC.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_pic": {
+      "descricao": "Tabela de dimensão de Práticas Integrativas e Complementares (PICs).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_pic": {
+          "descricao": "Chave primária sequencial da dimensão de PICs.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da prática integrativa e complementar.",
+          "fonte": "inferida"
+        },
+        "ds_pic": {
+          "descricao": "Descrição da prática integrativa e complementar.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_polo_base": {
+      "descricao": "Tabela de dimensão de polos base de saúde indígena, vinculada a tb_dim_dsei e referenciada por tb_dim_aldeia.",
+      "fonte": "nota_campo_pec_6.0.2",
+      "colunas": {
+        "co_seq_dim_polo_base": {
+          "descricao": "Chave primária sequencial da dimensão de polo base.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do polo base.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_polo_base": {
+          "descricao": "Nome do polo base.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "co_dim_dsei": {
+          "descricao": "Chave estrangeira para tb_dim_dsei (DSEI ao qual o polo base está vinculado).",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "st_registro_valido": {
+          "descricao": "Indica se o registro é válido no DW (ignorar NULL e 0 em relatórios oficiais).",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "0 = inválido/não cadastrado; 1 = válido; NULL = carga pendente de processamento"
+        }
+      }
+    },
+    "tb_dim_povo_comunidad_trad": {
+      "descricao": "Tabela de dimensão de povo ou comunidade tradicional, referenciada no cadastro individual.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_povo_comunidad_trad": {
+          "descricao": "Chave primária sequencial da dimensão de povo ou comunidade tradicional.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "nu_identificador": {
+          "descricao": "Número identificador do povo ou comunidade tradicional.",
+          "fonte": "nota_campo_pec_6.0.2"
+        },
+        "ds_povo_comunidade_tradicional": {
+          "descricao": "Nome do povo ou comunidade tradicional.",
+          "fonte": "nota_campo_pec_6.0.2"
+        }
+      }
+    },
+    "tb_dim_prioridade_cuidado": {
+      "descricao": "Tabela de dimensão de classificação de prioridade do cuidado compartilhado e encaminhamentos (4 FKs em fatos).",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_prioridade_cuidado": {
+          "descricao": "Chave primária sequencial da dimensão de prioridade do cuidado.",
+          "fonte": "inferida"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador do nível de prioridade.",
+          "fonte": "inferida"
+        },
+        "ds_prioridade_cuidado": {
+          "descricao": "Descrição da classificação de prioridade do cuidado compartilhado ou encaminhamento.",
+          "fonte": "inferida"
+        }
+      }
+    },
+    "tb_dim_procedencia_origem": {
+      "descricao": "Tabela de dimensão de procedências/origens da atenção domiciliar, referenciada em tb_fat_avaliacao_elegibilidade.",
+      "fonte": "oficial_bridge_8.7.5",
+      "colunas": {
+        "co_seq_dim_procedencia_origem": {
+          "descricao": "Chave primária sequencial da dimensão de procedência/origem na atenção domiciliar.",
+          "fonte": "nota_campo_pec_6.0.2",
+          "valores": "1 = não informado (padrão das dimensões do DW)"
+        },
+        "nu_identificador": {
+          "descricao": "Código identificador da procedência/origem.",
+          "fonte": "inferida"
+        },
+        "ds_procedencia_origem": {
+          "descricao": "Descrição da procedência ou origem do paciente na atenção domiciliar.",
+          "fonte": "inferida"
+        },
+        "co_ordem": {
+          "descricao": "Ordem de exibição do registro nas listagens.",
+          "fonte": "inferida"
+        }
+      }
+    }
+  }
+}

@@ -34,6 +34,9 @@ jobs:
       - name: Auditoria de publicacao
         run: python scripts/audit_publicacao.py
 
+      - name: Validar dicionario de dados
+        run: python scripts/apply_dicionario.py --check
+
       - name: Testes unitarios e de consistencia
         run: python -m unittest discover -s tests -v
 
