@@ -8,5 +8,5 @@ Colunas: 4
 |--:|---|---|:-:|---|
 | 1 | `co_seq_orientacao` | `bigint` | sim | PK |
 | 2 | `ds_orientacao` | `text` | sim |  |
-| 4 | `co_atend_prof` | `bigint` | sim | FK → tb_atend_prof |
-| 5 | `co_prontuario` | `bigint` | sim | FK → tb_prontuario |
+| 3 | `co_atend_prof` | `bigint` | sim | FK → tb_atend_prof |
+| 4 | `co_prontuario` | `bigint` | sim | FK → tb_prontuario |

@@ -9,4 +9,4 @@ Colunas: 4
 | 1 | `co_seq_antecedente_item` | `bigint` | sim | PK |
 | 2 | `co_antecedente_historico` | `bigint` | não | FK → tb_antecedente_historico |
 | 3 | `ds_valor_item` | `character varying(4000)` | não |  |
-| 5 | `tp_antecedente_item` | `bigint` | não | FK → tb_antecedente_tipo_item |
+| 4 | `tp_antecedente_item` | `bigint` | não | FK → tb_antecedente_tipo_item |

@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: outras  
-Colunas: 10
+Colunas: 11
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -16,5 +16,6 @@ Colunas: 10
 | 8 | `nu_frequencia_instalacao` | `integer` | não |  |
 | 9 | `co_rename` | `character varying(28)` | não |  |
 | 10 | `no_medicamento_filtro` | `character varying(600)` | não |  |
+| 11 | `tp_receita_adendo` | `bigint` | não | FK → tb_tipo_receita |
 
 Referenciada por: `rl_catmat_obm`, `tb_substancia_espec_alergia`

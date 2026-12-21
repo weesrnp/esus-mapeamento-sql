@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: auditoria  
-Colunas: 13
+Colunas: 14
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -19,3 +19,4 @@ Colunas: 13
 | 11 | `nu_frequencia_instalacao` | `integer` | não |  |
 | 12 | `co_rename` | `character varying(28)` | não |  |
 | 13 | `no_medicamento_filtro` | `character varying(600)` | não |  |
+| 14 | `tp_receita_adendo` | `bigint` | não |  |

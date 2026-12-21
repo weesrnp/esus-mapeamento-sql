@@ -8,4 +8,4 @@ Colunas: 3
 |--:|---|---|:-:|---|
 | 1 | `co_seq_token_redefinicao_senha` | `bigint` | sim | PK |
 | 2 | `ds_token` | `character varying(255)` | não |  |
-| 6 | `co_usuario` | `bigint` | sim | FK → tb_usuario |
+| 3 | `co_usuario` | `bigint` | sim | FK → tb_usuario |

@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 13
+Colunas: 14
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -19,3 +19,4 @@ Colunas: 13
 | 11 | `nu_visitas_dom_diabetes_36_mss` | `integer` | não |  |
 | 12 | `dt_proxima_expiracao` | `date` | não |  |
 | 13 | `dt_atualizacao` | `timestamp without time zone` | não |  |
+| 14 | `dt_ultima_medicao_peso_altura` | `date` | não |  |

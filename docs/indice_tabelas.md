@@ -1,8 +1,8 @@
 # Índice de tabelas
 
-1195 objetos extraídos do catálogo. Coluna "Consultas" = quantas consultas do repositório usam a tabela.
+1221 objetos extraídos do catálogo. Coluna "Consultas" = quantas consultas do repositório usam a tabela.
 
-## auditoria (194)
+## auditoria (202)
 
 | Tabela | Colunas | PK | FKs | Consultas |
 |---|--:|---|--:|--:|
@@ -134,7 +134,7 @@
 | [ta_manifest_alergiaevolucao](../schema/tables/auditoria/ta_manifest_alergiaevolucao.md) | 5 | co_seq_tamanifestalergiaevoluc | 0 | 0 |
 | [ta_marcador_consumo_alimentar](../schema/tables/auditoria/ta_marcador_consumo_alimentar.md) | 5 | co_seq_tamarcadorconsumoalmntr | 0 | 0 |
 | [ta_medicamento](../schema/tables/auditoria/ta_medicamento.md) | 9 | co_seq_tamedicamento | 0 | 0 |
-| [ta_medicamento_catmat](../schema/tables/auditoria/ta_medicamento_catmat.md) | 13 | co_seq_tamedicamentocatmat | 0 | 0 |
+| [ta_medicamento_catmat](../schema/tables/auditoria/ta_medicamento_catmat.md) | 14 | co_seq_tamedicamentocatmat | 0 | 0 |
 | [ta_medicamento_uso_continuo](../schema/tables/auditoria/ta_medicamento_uso_continuo.md) | 7 | co_seq_tamedicamentousocontinu | 0 | 0 |
 | [ta_medicao](../schema/tables/auditoria/ta_medicao.md) | 43 | co_seq_tamedicao | 0 | 0 |
 | [ta_modelo_personalizado](../schema/tables/auditoria/ta_modelo_personalizado.md) | 9 | co_seq_tamodelopersonalizado | 0 | 0 |
@@ -145,6 +145,10 @@
 | [ta_neuro_marco](../schema/tables/auditoria/ta_neuro_marco.md) | 8 | co_seq_taneuromarco | 0 | 0 |
 | [ta_neuro_marco_evolucao](../schema/tables/auditoria/ta_neuro_marco_evolucao.md) | 10 | co_seq_taneuromarcoevolucao | 0 | 0 |
 | [ta_nodo](../schema/tables/auditoria/ta_nodo.md) | 9 | co_seq_tanodo | 0 | 0 |
+| [ta_notificacao_sinan](../schema/tables/auditoria/ta_notificacao_sinan.md) | 8 | co_seq_tanotificacaosinan | 0 | 0 |
+| [ta_notificacao_sinan_agravo](../schema/tables/auditoria/ta_notificacao_sinan_agravo.md) | 7 | co_seq_tanotificacaosinanagrav | 0 | 0 |
+| [ta_notificacao_sinan_envio](../schema/tables/auditoria/ta_notificacao_sinan_envio.md) | 10 | co_seq_tanotificacaosinanenvio | 0 | 0 |
+| [ta_numeracao_receita_sncr](../schema/tables/auditoria/ta_numeracao_receita_sncr.md) | 12 | co_seq_tanumeracaoreceitasncr | 0 | 0 |
 | [ta_odontograma](../schema/tables/auditoria/ta_odontograma.md) | 10 | co_seq_taodontograma | 0 | 0 |
 | [ta_orientacao](../schema/tables/auditoria/ta_orientacao.md) | 7 | co_seq_taorientacao | 0 | 0 |
 | [ta_pedido_envio_base](../schema/tables/auditoria/ta_pedido_envio_base.md) | 12 | co_seq_tapedidoenviobase | 0 | 0 |
@@ -164,7 +168,7 @@
 | [ta_prontuario_grupo_historico](../schema/tables/auditoria/ta_prontuario_grupo_historico.md) | 7 | co_seq_taprontuariogrupohistrc | 0 | 0 |
 | [ta_prontuario_unidade_saude](../schema/tables/auditoria/ta_prontuario_unidade_saude.md) | 7 | co_seq_taprontuariounidadesaud | 0 | 0 |
 | [ta_rascunho_atend_prof](../schema/tables/auditoria/ta_rascunho_atend_prof.md) | 6 | co_seq_tarascunhoatendprof | 0 | 0 |
-| [ta_receita_medicamento](../schema/tables/auditoria/ta_receita_medicamento.md) | 36 | co_seq_tareceitamedicamento | 0 | 0 |
+| [ta_receita_medicamento](../schema/tables/auditoria/ta_receita_medicamento.md) | 37 | co_seq_tareceitamedicamento | 0 | 0 |
 | [ta_registro_vacinacao](../schema/tables/auditoria/ta_registro_vacinacao.md) | 25 | co_seq_taregistrovacinacao | 0 | 0 |
 | [ta_requisicao_exame](../schema/tables/auditoria/ta_requisicao_exame.md) | 11 | co_seq_tarequisicaoexame | 0 | 0 |
 | [ta_resposta_mca](../schema/tables/auditoria/ta_resposta_mca.md) | 6 | co_seq_tarespostamca | 0 | 0 |
@@ -183,6 +187,10 @@
 | [ta_situacao_rua_origem_alimnt](../schema/tables/auditoria/ta_situacao_rua_origem_alimnt.md) | 5 | co_seq_tasituacaoruaorigemlmnt | 0 | 0 |
 | [ta_situacaoface_evolucaodente](../schema/tables/auditoria/ta_situacaoface_evolucaodente.md) | 6 | co_seq_tasituacaofaceevolucdnt | 0 | 0 |
 | [ta_situacaoraiz_evolucaodente](../schema/tables/auditoria/ta_situacaoraiz_evolucaodente.md) | 6 | co_seq_tasituacaoraizevolucdnt | 0 | 0 |
+| [ta_solic_evol_risco_esus_reg](../schema/tables/auditoria/ta_solic_evol_risco_esus_reg.md) | 10 | co_seq_tasolicevolriscoesusreg | 0 | 0 |
+| [ta_solic_evol_status_esus_reg](../schema/tables/auditoria/ta_solic_evol_status_esus_reg.md) | 9 | co_seq_tasolicevolstatusesusrg | 0 | 0 |
+| [ta_solic_item_esus_reg](../schema/tables/auditoria/ta_solic_item_esus_reg.md) | 6 | co_seq_tasolicitemesusreg | 0 | 0 |
+| [ta_solicitacao_esus_reg](../schema/tables/auditoria/ta_solicitacao_esus_reg.md) | 42 | co_seq_tasolicitacaoesusreg | 0 | 0 |
 | [ta_substancia_espec_alergia](../schema/tables/auditoria/ta_substancia_espec_alergia.md) | 8 | co_seq_tasubstanciaespecalergi | 0 | 0 |
 | [ta_tecido_mole](../schema/tables/auditoria/ta_tecido_mole.md) | 10 | co_seq_tatecidomole | 0 | 0 |
 | [ta_tecido_mole_lesao](../schema/tables/auditoria/ta_tecido_mole_lesao.md) | 6 | co_seq_tatecidomolelesao | 0 | 0 |
@@ -222,15 +230,15 @@
 
 | Tabela | Colunas | PK | FKs | Consultas |
 |---|--:|---|--:|--:|
-| [tb_mrt_condicoes_saude](../schema/tables/data_marts/tb_mrt_condicoes_saude.md) | 23 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_desenv_infantil](../schema/tables/data_marts/tb_mrt_desenv_infantil.md) | 19 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_diabetes](../schema/tables/data_marts/tb_mrt_diabetes.md) | 13 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_condicoes_saude](../schema/tables/data_marts/tb_mrt_condicoes_saude.md) | 29 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_desenv_infantil](../schema/tables/data_marts/tb_mrt_desenv_infantil.md) | 21 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_diabetes](../schema/tables/data_marts/tb_mrt_diabetes.md) | 14 | co_fat_cidadao_pec | 1 | 0 |
 | [tb_mrt_gestante_puerpera](../schema/tables/data_marts/tb_mrt_gestante_puerpera.md) | 29 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_hipertensao](../schema/tables/data_marts/tb_mrt_hipertensao.md) | 10 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_idoso](../schema/tables/data_marts/tb_mrt_idoso.md) | 23 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_hipertensao](../schema/tables/data_marts/tb_mrt_hipertensao.md) | 11 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_idoso](../schema/tables/data_marts/tb_mrt_idoso.md) | 24 | co_fat_cidadao_pec | 1 | 0 |
 | [tb_mrt_saude_bucal](../schema/tables/data_marts/tb_mrt_saude_bucal.md) | 8 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_saude_mulher](../schema/tables/data_marts/tb_mrt_saude_mulher.md) | 13 | co_fat_cidadao_pec | 1 | 0 |
-| [tb_mrt_vacina](../schema/tables/data_marts/tb_mrt_vacina.md) | 9 | co_seq_mrt_vacina | 1 | 0 |
+| [tb_mrt_saude_mulher](../schema/tables/data_marts/tb_mrt_saude_mulher.md) | 15 | co_fat_cidadao_pec | 1 | 0 |
+| [tb_mrt_vacina](../schema/tables/data_marts/tb_mrt_vacina.md) | 10 | co_seq_mrt_vacina | 1 | 0 |
 
 ## dimensoes (95)
 
@@ -339,11 +347,11 @@
 | [tb_fat_cidadao_pec](../schema/tables/fatos/tb_fat_cidadao_pec.md) | 15 | co_seq_fat_cidadao_pec | 4 | 29 |
 | [tb_fat_atendimento_individual](../schema/tables/fatos/tb_fat_atendimento_individual.md) | 89 | co_seq_fat_atd_ind | 31 | 21 |
 | [tb_fat_vacinacao_vacina](../schema/tables/fatos/tb_fat_vacinacao_vacina.md) | 31 | co_seq_fat_vacinacao_vacina | 19 | 10 |
+| [tb_fat_atd_ind_procedimentos](../schema/tables/fatos/tb_fat_atd_ind_procedimentos.md) | 28 | co_seq_fat_atend_ind_proced | 20 | 8 |
 | [tb_fat_vacinacao](../schema/tables/fatos/tb_fat_vacinacao.md) | 35 | co_seq_fat_vacinacao | 16 | 8 |
 | [tb_fat_visita_domiciliar](../schema/tables/fatos/tb_fat_visita_domiciliar.md) | 75 | co_seq_fat_visita_domiciliar | 17 | 8 |
-| [tb_fat_atd_ind_procedimentos](../schema/tables/fatos/tb_fat_atd_ind_procedimentos.md) | 28 | co_seq_fat_atend_ind_proced | 20 | 7 |
-| [tb_fat_proced_atend](../schema/tables/fatos/tb_fat_proced_atend.md) | 44 | co_seq_fat_proced_atend | 16 | 7 |
 | [tb_fat_cad_individual](../schema/tables/fatos/tb_fat_cad_individual.md) | 152 | co_seq_fat_cad_individual | 36 | 6 |
+| [tb_fat_proced_atend](../schema/tables/fatos/tb_fat_proced_atend.md) | 44 | co_seq_fat_proced_atend | 16 | 6 |
 | [tb_fat_proced_atend_proced](../schema/tables/fatos/tb_fat_proced_atend_proced.md) | 23 | co_seq_fat_proced_atend_proced | 14 | 5 |
 | [tb_fat_atend_odonto_proced](../schema/tables/fatos/tb_fat_atend_odonto_proced.md) | 28 | co_seq_fat_atend_odonto_proced | 19 | 3 |
 | [tb_fat_atd_ind_problemas](../schema/tables/fatos/tb_fat_atd_ind_problemas.md) | 30 | co_seq_fat_atend_ind_problemas | 19 | 2 |
@@ -693,7 +701,7 @@
 | [tl_usuario](../schema/tables/log_revisoes/tl_usuario.md) | 11 | co_revisao, co_seq_usuario | 0 | 0 |
 | [tl_vacinacao](../schema/tables/log_revisoes/tl_vacinacao.md) | 9 | co_revisao, co_seq_vacinacao | 0 | 0 |
 
-## outras (443)
+## outras (460)
 
 | Tabela | Colunas | PK | FKs | Consultas |
 |---|--:|---|--:|--:|
@@ -765,6 +773,7 @@
 | [tb_categ_substancia_alergia](../schema/tables/outras/tb_categ_substancia_alergia.md) | 4 | co_seq_cat_substancia_alergia | 0 | 0 |
 | [tb_categoria_agente_causador](../schema/tables/outras/tb_categoria_agente_causador.md) | 3 | co_categoria_agente_causador | 0 | 0 |
 | [tb_categoria_arquivo_atendprof](../schema/tables/outras/tb_categoria_arquivo_atendprof.md) | 2 | co_categoria_arquivo_atendprof | 0 | 0 |
+| [tb_categoria_camada_territorio](../schema/tables/outras/tb_categoria_camada_territorio.md) | 3 | co_seq_categoria_camada_terr | 0 | 0 |
 | [tb_cbo](../schema/tables/outras/tb_cbo.md) | 5 | co_cbo | 0 | 0 |
 | [tb_cbo_atend](../schema/tables/outras/tb_cbo_atend.md) | 5 | co_seq_cbo_atend | 2 | 0 |
 | [tb_cfg_agenda](../schema/tables/outras/tb_cfg_agenda.md) | 3 | co_seq_config_agenda | 0 | 0 |
@@ -782,9 +791,11 @@
 | [tb_cid11](../schema/tables/outras/tb_cid11.md) | 7 | co_cid11 | 0 | 0 |
 | [tb_cirurgias_internacoes](../schema/tables/outras/tb_cirurgias_internacoes.md) | 6 | co_seq_cirurgias_internacoes | 2 | 0 |
 | [tb_classe_imunobiologico](../schema/tables/outras/tb_classe_imunobiologico.md) | 3 | co_classe_imunobiologico | 0 | 0 |
+| [tb_classif_risco_esus_reg](../schema/tables/outras/tb_classif_risco_esus_reg.md) | 5 | co_seq_classif_risco_esus_reg | 0 | 0 |
 | [tb_classificacao_prioridade_cc](../schema/tables/outras/tb_classificacao_prioridade_cc.md) | 3 | co_classificacao_prioridade_cc | 0 | 0 |
 | [tb_classificacao_risco](../schema/tables/outras/tb_classificacao_risco.md) | 4 | co_classificacao_risco | 0 | 0 |
 | [tb_classificacao_risco_encam](../schema/tables/outras/tb_classificacao_risco_encam.md) | 3 | co_classificacao_risco_encam | 0 | 0 |
+| [tb_cnae_sinan](../schema/tables/outras/tb_cnae_sinan.md) | 4 | co_cnae_sinan | 0 | 0 |
 | [tb_cnes](../schema/tables/outras/tb_cnes.md) | 3 | co_seq_cnes | 1 | 0 |
 | [tb_complexidade](../schema/tables/outras/tb_complexidade.md) | 3 | co_complexidade | 0 | 0 |
 | [tb_condicoes_saude_auto](../schema/tables/outras/tb_condicoes_saude_auto.md) | 29 | co_seq_condicoes_saude_auto | 2 | 0 |
@@ -857,6 +868,8 @@
 | [tb_ficha_zika_tipo_exame](../schema/tables/outras/tb_ficha_zika_tipo_exame.md) | 3 | co_ficha_zika_tipo_exame | 0 | 0 |
 | [tb_forma_farmaceutica](../schema/tables/outras/tb_forma_farmaceutica.md) | 4 | co_forma_farmaceutica | 0 | 0 |
 | [tb_funcao_social](../schema/tables/outras/tb_funcao_social.md) | 3 | co_funcao_social | 0 | 0 |
+| [tb_geojson_collection](../schema/tables/outras/tb_geojson_collection.md) | 4 | co_seq_geojson_collection | 0 | 0 |
+| [tb_geojson_feature](../schema/tables/outras/tb_geojson_feature.md) | 8 | co_seq_geojson_feature | 1 | 0 |
 | [tb_gestor_estadual](../schema/tables/outras/tb_gestor_estadual.md) | 2 | co_ator_papel | 2 | 0 |
 | [tb_gestor_municipal](../schema/tables/outras/tb_gestor_municipal.md) | 2 | co_ator_papel | 2 | 0 |
 | [tb_grau_certeza_alergia](../schema/tables/outras/tb_grau_certeza_alergia.md) | 3 | co_seq_grau_certeza_alergia | 0 | 0 |
@@ -921,7 +934,7 @@
 | [tb_mchat_pergunta_opcoes](../schema/tables/outras/tb_mchat_pergunta_opcoes.md) | 3 | co_seq_mchatperguntaopcoes | 1 | 0 |
 | [tb_mchat_pergunta_outros](../schema/tables/outras/tb_mchat_pergunta_outros.md) | 3 | co_seq_mchatperguntaoutros | 1 | 0 |
 | [tb_medicamento](../schema/tables/outras/tb_medicamento.md) | 6 | co_seq_medicamento | 1 | 0 |
-| [tb_medicamento_catmat](../schema/tables/outras/tb_medicamento_catmat.md) | 10 | co_medicamento_catmat | 3 | 0 |
+| [tb_medicamento_catmat](../schema/tables/outras/tb_medicamento_catmat.md) | 11 | co_medicamento_catmat | 4 | 0 |
 | [tb_medicamento_uso_continuo](../schema/tables/outras/tb_medicamento_uso_continuo.md) | 4 | co_seq_medicament_uso_continuo | 3 | 0 |
 | [tb_medicao](../schema/tables/outras/tb_medicao.md) | 33 | co_seq_medicao | 2 | 0 |
 | [tb_migracao](../schema/tables/outras/tb_migracao.md) | 14 | - | 0 | 0 |
@@ -941,12 +954,16 @@
 | [tb_neuro_marco_detalhe](../schema/tables/outras/tb_neuro_marco_detalhe.md) | 4 | co_neuro_marco_detalhe | 1 | 0 |
 | [tb_neuro_marco_evolucao](../schema/tables/outras/tb_neuro_marco_evolucao.md) | 7 | co_seq_neuro_marco_evolucao | 2 | 0 |
 | [tb_nodo](../schema/tables/outras/tb_nodo.md) | 6 | co_nodo | 0 | 0 |
+| [tb_notificacao_sinan](../schema/tables/outras/tb_notificacao_sinan.md) | 5 | co_seq_notificacao_sinan | 1 | 0 |
+| [tb_notificacao_sinan_envio](../schema/tables/outras/tb_notificacao_sinan_envio.md) | 7 | co_seq_notif_sinan_envio | 1 | 0 |
 | [tb_notificacao_status](../schema/tables/outras/tb_notificacao_status.md) | 7 | co_seq_notificacao_status | 2 | 0 |
+| [tb_numeracao_receita_sncr](../schema/tables/outras/tb_numeracao_receita_sncr.md) | 9 | co_seq_numeracao_receita_sncr | 2 | 0 |
 | [tb_odontograma](../schema/tables/outras/tb_odontograma.md) | 7 | co_seq_odontograma | 2 | 0 |
 | [tb_opcoes_result_exm_qlitativo](../schema/tables/outras/tb_opcoes_result_exm_qlitativo.md) | 3 | co_seq_opcoes_exm_qlitativo | 0 | 0 |
 | [tb_orientacao](../schema/tables/outras/tb_orientacao.md) | 4 | co_seq_orientacao | 2 | 0 |
 | [tb_origem](../schema/tables/outras/tb_origem.md) | 3 | co_origem | 0 | 0 |
 | [tb_pais](../schema/tables/outras/tb_pais.md) | 8 | co_pais | 0 | 0 |
+| [tb_pais_sinan](../schema/tables/outras/tb_pais_sinan.md) | 4 | co_pais_sinan | 1 | 0 |
 | [tb_parte_bucal](../schema/tables/outras/tb_parte_bucal.md) | 4 | co_parte_bucal | 0 | 0 |
 | [tb_parte_bucal_cid10](../schema/tables/outras/tb_parte_bucal_cid10.md) | 3 | co_parte_bucal_cid10 | 2 | 0 |
 | [tb_parte_bucal_proced](../schema/tables/outras/tb_parte_bucal_proced.md) | 5 | co_parte_bucal_proced | 3 | 0 |
@@ -961,6 +978,7 @@
 | [tb_periograma_simplificado](../schema/tables/outras/tb_periograma_simplificado.md) | 10 | co_seq_periograma_simplificado | 2 | 0 |
 | [tb_peso_auto](../schema/tables/outras/tb_peso_auto.md) | 2 | co_peso_auto | 0 | 0 |
 | [tb_pessoa_fisica_imagem](../schema/tables/outras/tb_pessoa_fisica_imagem.md) | 5 | co_seq_pessoa_fisica_imagem | 1 | 0 |
+| [tb_poligono_territorio](../schema/tables/outras/tb_poligono_territorio.md) | 15 | co_seq_poligono_territorio | 6 | 0 |
 | [tb_polo_base](../schema/tables/outras/tb_polo_base.md) | 25 | co_polo_base | 2 | 0 |
 | [tb_povo_comunidade_tradicional](../schema/tables/outras/tb_povo_comunidade_tradicional.md) | 4 | co_povo_comunidade_tradicional | 0 | 0 |
 | [tb_pratica_saude](../schema/tables/outras/tb_pratica_saude.md) | 3 | co_pratica_saude | 0 | 0 |
@@ -975,6 +993,7 @@
 | [tb_proced_grupo](../schema/tables/outras/tb_proced_grupo.md) | 4 | co_proced_grupo | 0 | 0 |
 | [tb_proced_solicitado](../schema/tables/outras/tb_proced_solicitado.md) | 9 | co_seq_proced_solicitado | 4 | 0 |
 | [tb_proced_subgrupo](../schema/tables/outras/tb_proced_subgrupo.md) | 5 | co_proced_subgrupo | 1 | 0 |
+| [tb_procedimento_esus_reg](../schema/tables/outras/tb_procedimento_esus_reg.md) | 6 | co_seq_procedimento_esus_reg | 0 | 0 |
 | [tb_processamento_dom_cid](../schema/tables/outras/tb_processamento_dom_cid.md) | 5 | co_seq_processamento_dom_cid | 1 | 0 |
 | [tb_processamento_hist_cds](../schema/tables/outras/tb_processamento_hist_cds.md) | 4 | co_seq_processamento_hist_cds | 1 | 0 |
 | [tb_processamento_historico](../schema/tables/outras/tb_processamento_historico.md) | 2 | - | 0 | 0 |
@@ -1005,11 +1024,12 @@
 | [tb_recebimento_item](../schema/tables/outras/tb_recebimento_item.md) | 8 | co_seq_receb_item | 1 | 0 |
 | [tb_recebimento_lote](../schema/tables/outras/tb_recebimento_lote.md) | 7 | co_seq_receb_lote | 0 | 0 |
 | [tb_recebimento_validacao_erros](../schema/tables/outras/tb_recebimento_validacao_erros.md) | 6 | co_seq_receb_valid_erro | 0 | 0 |
-| [tb_receita_medicamento](../schema/tables/outras/tb_receita_medicamento.md) | 33 | co_seq_receita_medicamento | 10 | 0 |
+| [tb_receita_medicamento](../schema/tables/outras/tb_receita_medicamento.md) | 34 | co_seq_receita_medicamento | 11 | 0 |
 | [tb_receita_tipo_frequencia](../schema/tables/outras/tb_receita_tipo_frequencia.md) | 3 | co_receita_tipo_frequencia | 0 | 0 |
 | [tb_recurso](../schema/tables/outras/tb_recurso.md) | 3 | co_seq_recurso | 0 | 0 |
 | [tb_recurso_credencial_integ](../schema/tables/outras/tb_recurso_credencial_integ.md) | 2 | co_recurso_credencial_integ | 0 | 0 |
 | [tb_refresh_token](../schema/tables/outras/tb_refresh_token.md) | 5 | co_token | 0 | 0 |
+| [tb_regiao_administrativa_sinan](../schema/tables/outras/tb_regiao_administrativa_sinan.md) | 3 | co_regiao_administrativa_sinan | 0 | 0 |
 | [tb_registro_vacinacao](../schema/tables/outras/tb_registro_vacinacao.md) | 22 | co_seq_registro_vacinacao | 10 | 0 |
 | [tb_regra_vacinal_dose](../schema/tables/outras/tb_regra_vacinal_dose.md) | 6 | co_regra_vacinal_dose | 3 | 0 |
 | [tb_regra_vacinal_estrategia](../schema/tables/outras/tb_regra_vacinal_estrategia.md) | 9 | co_regra_vacinal_estrategia | 5 | 0 |
@@ -1054,10 +1074,15 @@
 | [tb_sol_exm_citoptlgc_pgt_outro](../schema/tables/outras/tb_sol_exm_citoptlgc_pgt_outro.md) | 3 | co_seq_solexamecitoptlgcpgtout | 1 | 0 |
 | [tb_sol_exm_mamogf_pgt_data](../schema/tables/outras/tb_sol_exm_mamogf_pgt_data.md) | 3 | co_seq_solexamemamogfpgtdat | 1 | 0 |
 | [tb_sol_exm_mamogf_pgt_outro](../schema/tables/outras/tb_sol_exm_mamogf_pgt_outro.md) | 3 | co_seq_solexamemamogfpgtout | 1 | 0 |
+| [tb_solic_evol_risco_esus_reg](../schema/tables/outras/tb_solic_evol_risco_esus_reg.md) | 7 | co_seq_solic_evol_risco_esreg | 3 | 0 |
+| [tb_solic_evol_status_esus_reg](../schema/tables/outras/tb_solic_evol_status_esus_reg.md) | 6 | co_seq_solic_evol_status_esreg | 2 | 0 |
+| [tb_solic_item_esus_reg](../schema/tables/outras/tb_solic_item_esus_reg.md) | 3 | co_seq_solic_item_esus_reg | 2 | 0 |
+| [tb_solicitacao_esus_reg](../schema/tables/outras/tb_solicitacao_esus_reg.md) | 38 | co_seq_solicitacao_esus_reg | 10 | 0 |
 | [tb_status_assinatura](../schema/tables/outras/tb_status_assinatura.md) | 3 | co_status_assinatura | 0 | 0 |
 | [tb_status_atend](../schema/tables/outras/tb_status_atend.md) | 4 | co_status_atend | 0 | 0 |
 | [tb_status_atend_prof](../schema/tables/outras/tb_status_atend_prof.md) | 2 | co_status_atend_prof | 0 | 0 |
 | [tb_status_cuidado_compartilhad](../schema/tables/outras/tb_status_cuidado_compartilhad.md) | 3 | co_status_cuidado_compartilhad | 0 | 0 |
+| [tb_status_esus_reg](../schema/tables/outras/tb_status_esus_reg.md) | 8 | co_seq_status_esus_reg | 0 | 0 |
 | [tb_status_revisao_atend](../schema/tables/outras/tb_status_revisao_atend.md) | 3 | co_status_revisao_atend | 0 | 0 |
 | [tb_substancia_cbara](../schema/tables/outras/tb_substancia_cbara.md) | 6 | co_seq_substancia_alergia | 1 | 0 |
 | [tb_substancia_espec_alergia](../schema/tables/outras/tb_substancia_espec_alergia.md) | 5 | co_seq_substanc_espec_alergia | 4 | 0 |
@@ -1141,7 +1166,7 @@
 | [tb_visibilidade_lembrete](../schema/tables/outras/tb_visibilidade_lembrete.md) | 3 | co_visibilidade_lembrete | 0 | 0 |
 | [tb_visita_domiciliar_acs](../schema/tables/outras/tb_visita_domiciliar_acs.md) | 5 | co_seq_visita_domiciliar_acs | 0 | 0 |
 
-## relacionamentos (89)
+## relacionamentos (90)
 
 | Tabela | Colunas | PK | FKs | Consultas |
 |---|--:|---|--:|--:|
@@ -1210,6 +1235,7 @@
 | [rl_inscrito_topico_notificacao](../schema/tables/relacionamentos/rl_inscrito_topico_notificacao.md) | 5 | co_seq_inscrito_topico_noti | 2 | 0 |
 | [rl_lote_credencial_integracao](../schema/tables/relacionamentos/rl_lote_credencial_integracao.md) | 3 | co_seq_lote_credencial_integrc | 2 | 0 |
 | [rl_manifest_alergiaevolucao](../schema/tables/relacionamentos/rl_manifest_alergiaevolucao.md) | 2 | co_manifestacao_alergia, co_alergia_evolucao | 2 | 0 |
+| [rl_notificacao_sinan_agravo](../schema/tables/relacionamentos/rl_notificacao_sinan_agravo.md) | 4 | co_seq_notif_sinan_agravo | 2 | 0 |
 | [rl_perfil_cbo_padrao](../schema/tables/relacionamentos/rl_perfil_cbo_padrao.md) | 5 | co_cbo, no_perfil_padrao | 1 | 0 |
 | [rl_proced_cbo](../schema/tables/relacionamentos/rl_proced_cbo.md) | 5 | co_proced, co_cbo | 2 | 0 |
 | [rl_proced_cds_proced](../schema/tables/relacionamentos/rl_proced_cds_proced.md) | 2 | co_cds_proced, co_proced | 2 | 0 |

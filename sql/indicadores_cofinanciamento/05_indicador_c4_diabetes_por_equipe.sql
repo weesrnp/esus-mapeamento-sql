@@ -18,10 +18,13 @@ WITH vinc AS (
     WHERE nu_ine_vinc_equipe IN (:'ine_1', :'ine_2', :'ine_3') AND co_cidadao IS NOT NULL
     ORDER BY co_cidadao, nu_ine_vinc_equipe
 ),
+mapa_doc AS (
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cns IS NOT NULL AND f.nu_cns = v.cns
+    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+),
 mapa AS (
     SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao = v.co_cidadao
-    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON v.cns IS NOT NULL AND f.nu_cns = v.cns
-    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+    UNION SELECT id, min(co_cidadao) AS co_cidadao FROM mapa_doc GROUP BY id HAVING count(DISTINCT co_cidadao) = 1
 ),
 den AS (                  -- diabetes avaliada por médico/enfermeiro (nota C4): CID E10, E11, E14 (gravado sem ponto),
                           -- CIAP T89, T90 ou código rápido ABP006. Autorrelato da FCI não basta.
@@ -47,13 +50,23 @@ pb AS (                   -- (B) aferição de PA em 6 meses: campo PA ou SIGTAP
         JOIN tb_dim_procedimento d ON d.co_seq_dim_procedimento = p.co_dim_procedimento
         WHERE p.co_dim_tempo BETWEEN :ini6 AND :fim AND d.co_proced IN ('0301100039', 'ABPG033')
 ),
-pc AS (                   -- (C) peso e altura no mesmo registro em 12 meses
-    SELECT m.co_cidadao FROM tb_fat_atendimento_individual x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
-        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND x.nu_peso IS NOT NULL AND x.nu_altura IS NOT NULL
-    UNION SELECT m.co_cidadao FROM tb_fat_proced_atend x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
-        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND x.nu_peso IS NOT NULL AND x.nu_altura IS NOT NULL
-    UNION SELECT m.co_cidadao FROM tb_fat_visita_domiciliar x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
-        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND x.nu_peso IS NOT NULL AND x.nu_altura IS NOT NULL
+pc AS (                   -- (C) peso e altura no mesmo dia em 12 meses (mesmo registro ou registros separados; regra 5.6.8+)
+    SELECT DISTINCT co_cidadao
+    FROM (
+        SELECT m.co_cidadao, x.co_dim_tempo AS dia, x.nu_peso IS NOT NULL AS tem_peso, x.nu_altura IS NOT NULL AS tem_altura
+        FROM tb_fat_atendimento_individual x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
+        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND (x.nu_peso IS NOT NULL OR x.nu_altura IS NOT NULL)
+        UNION ALL
+        SELECT m.co_cidadao, x.co_dim_tempo, x.nu_peso IS NOT NULL, x.nu_altura IS NOT NULL
+        FROM tb_fat_proced_atend x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
+        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND (x.nu_peso IS NOT NULL OR x.nu_altura IS NOT NULL)
+        UNION ALL
+        SELECT m.co_cidadao, x.co_dim_tempo, x.nu_peso IS NOT NULL, x.nu_altura IS NOT NULL
+        FROM tb_fat_visita_domiciliar x JOIN mapa m ON m.id = x.co_fat_cidadao_pec
+        WHERE x.co_dim_tempo BETWEEN :ini12 AND :fim AND (x.nu_peso IS NOT NULL OR x.nu_altura IS NOT NULL)
+    ) medidas
+    GROUP BY co_cidadao, dia
+    HAVING bool_or(tem_peso) AND bool_or(tem_altura)
 ),
 pd AS (                   -- (D) 2+ visitas ACS/TACS, 30+ dias entre a 1ª e a última, em 12 meses
                           -- (nota C4, quadro 05: "todas as opções de preenchimento" do desfecho valem; o C5 publicado

@@ -11,9 +11,9 @@ Colunas: 9
 | 3 | `co_dose_imunobiologico` | `bigint` | não | FK → tb_dose_imunobiologico |
 | 4 | `co_faixa_etaria_vacinacao` | `bigint` | não | FK → tb_faixa_etaria_vacinacao |
 | 5 | `co_estrategia_vacinacao` | `bigint` | não | FK → tb_estrategia_vacinacao |
-| 7 | `nu_dias_aprazamento` | `integer` | não |  |
-| 8 | `co_proxima_regra_vacinal` | `bigint` | não | FK → tb_regra_vacinal_estrategia |
-| 9 | `ds_versao_minima_transport` | `character varying(30)` | não |  |
-| 10 | `ds_versao_maxima_transport` | `character varying(30)` | não |  |
+| 6 | `nu_dias_aprazamento` | `integer` | não |  |
+| 7 | `co_proxima_regra_vacinal` | `bigint` | não | FK → tb_regra_vacinal_estrategia |
+| 8 | `ds_versao_minima_transport` | `character varying(30)` | não |  |
+| 9 | `ds_versao_maxima_transport` | `character varying(30)` | não |  |
 
 Referenciada por: `tb_regra_vacinal_estrategia`

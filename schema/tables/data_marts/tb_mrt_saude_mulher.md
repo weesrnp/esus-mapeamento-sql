@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 13
+Colunas: 15
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -19,3 +19,5 @@ Colunas: 13
 | 11 | `dt_ult_solic_ca_mama` | `date` | não |  |
 | 12 | `dt_ult_aval_ca_mama` | `date` | não |  |
 | 13 | `dt_atualizacao` | `timestamp without time zone` | não |  |
+| 14 | `dt_ult_solic_hpv_colo_ut` | `date` | não |  |
+| 15 | `dt_ult_aval_hpv_colo_ut` | `date` | não |  |

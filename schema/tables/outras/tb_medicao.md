@@ -27,15 +27,15 @@ Colunas: 33
 | 19 | `nu_perimetro_panturrilha` | `character varying(20)` | não |  |
 | 20 | `st_medicao_anterior` | `integer` | não |  |
 | 21 | `nu_medicao_circunf_abdominal` | `character varying(20)` | não |  |
-| 29 | `nu_forca_musc_mao_dir` | `character varying(20)` | não |  |
-| 30 | `ds_unidade_forca_musc_mao_dir` | `character varying(20)` | não |  |
-| 31 | `nu_forca_musc_mao_esq` | `character varying(20)` | não |  |
-| 32 | `ds_unidade_forca_musc_mao_esq` | `character varying(20)` | não |  |
-| 33 | `ds_exm_fsc_pele` | `character varying(300)` | não |  |
-| 34 | `ds_exm_fsc_olho_dir` | `character varying(250)` | não |  |
-| 35 | `ds_exm_fsc_olho_esq` | `character varying(250)` | não |  |
-| 36 | `ds_exm_fsc_ouvido_dir` | `character varying(250)` | não |  |
-| 37 | `ds_exm_fsc_ouvido_esq` | `character varying(250)` | não |  |
-| 38 | `ds_exm_fsc_membro_inf_dir` | `character varying(250)` | não |  |
-| 39 | `ds_exm_fsc_membro_inf_esq` | `character varying(250)` | não |  |
-| 40 | `nu_med_batimnto_cardco_ftl_2` | `character varying(20)` | não |  |
+| 22 | `nu_forca_musc_mao_dir` | `character varying(20)` | não |  |
+| 23 | `ds_unidade_forca_musc_mao_dir` | `character varying(20)` | não |  |
+| 24 | `nu_forca_musc_mao_esq` | `character varying(20)` | não |  |
+| 25 | `ds_unidade_forca_musc_mao_esq` | `character varying(20)` | não |  |
+| 26 | `ds_exm_fsc_pele` | `character varying(300)` | não |  |
+| 27 | `ds_exm_fsc_olho_dir` | `character varying(250)` | não |  |
+| 28 | `ds_exm_fsc_olho_esq` | `character varying(250)` | não |  |
+| 29 | `ds_exm_fsc_ouvido_dir` | `character varying(250)` | não |  |
+| 30 | `ds_exm_fsc_ouvido_esq` | `character varying(250)` | não |  |
+| 31 | `ds_exm_fsc_membro_inf_dir` | `character varying(250)` | não |  |
+| 32 | `ds_exm_fsc_membro_inf_esq` | `character varying(250)` | não |  |
+| 33 | `nu_med_batimnto_cardco_ftl_2` | `character varying(20)` | não |  |

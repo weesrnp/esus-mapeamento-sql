@@ -3,7 +3,7 @@
 -- tabelas: tb_cidadao, tb_dim_dose_imunobiologico, tb_dim_equipe, tb_dim_imunobiologico, tb_fat_cidadao_pec, tb_fat_vacinacao, tb_fat_vacinacao_vacina
 -- parametros: -
 -- uso: somente leitura (SET default_transaction_read_only = on)
--- limitacoes: usa o id da dimensão de dose como número da dose (MAX < 3 aceita D3 sem D1/D2); olha só penta, VIP e tríplice viral
+-- limitacoes: confere D1, D2 e D3 distintas para penta e VIP e ao menos 1 dose válida de tríplice viral, sem conferir intervalos mínimos entre doses; olha só esses três imunobiológicos
 
 -- Busca Ativa Nominal de Crianças Faltosas (< 2 anos) para Ação Territorial ACS
 -- CPF mascarado; endereço, telefone e nome da mãe ficam de fora (a equipe consulta no prontuário).
@@ -23,9 +23,21 @@ WITH criancas_alvo AS (
 historico_vacinal AS (
     SELECT 
         fv.co_fat_cidadao_pec,
-        MAX(CASE WHEN dim_imuno.nu_identificador = '42' THEN dim_dose.co_seq_dim_dose_imunobiologico END) AS max_dose_penta,
-        MAX(CASE WHEN dim_imuno.nu_identificador = '22' THEN dim_dose.co_seq_dim_dose_imunobiologico END) AS max_dose_vip,
-        MAX(CASE WHEN dim_imuno.nu_identificador = '24' THEN dim_dose.co_seq_dim_dose_imunobiologico END) AS max_dose_scr
+        COUNT(DISTINCT CASE
+            WHEN dim_imuno.nu_identificador = '42'
+             AND UPPER(dim_dose.sg_dose_imunobiologico) IN ('D1', 'D2', 'D3')
+            THEN UPPER(dim_dose.sg_dose_imunobiologico)
+        END) AS doses_penta,
+        COUNT(DISTINCT CASE
+            WHEN dim_imuno.nu_identificador = '22'
+             AND UPPER(dim_dose.sg_dose_imunobiologico) IN ('D1', 'D2', 'D3')
+            THEN UPPER(dim_dose.sg_dose_imunobiologico)
+        END) AS doses_vip,
+        COUNT(DISTINCT CASE
+            WHEN dim_imuno.nu_identificador = '24'
+             AND UPPER(dim_dose.sg_dose_imunobiologico) IN ('D1', 'D2', 'DU', 'D')
+            THEN UPPER(dim_dose.sg_dose_imunobiologico)
+        END) AS doses_scr
     FROM tb_fat_vacinacao fv
     INNER JOIN tb_fat_vacinacao_vacina fvv ON fvv.co_fat_vacinacao = fv.co_seq_fat_vacinacao
     INNER JOIN tb_dim_imunobiologico dim_imuno ON dim_imuno.co_seq_dim_imunobiologico = fvv.co_dim_imunobiologico
@@ -41,21 +53,21 @@ SELECT
     ca.dt_nascimento,
     AGE(CURRENT_DATE, ca.dt_nascimento) AS idade_atual,
     CASE 
-        WHEN COALESCE(hv.max_dose_penta, 0) < 3 THEN 'PENTAVALENTE ATRASADA;' 
+        WHEN COALESCE(hv.doses_penta, 0) < 3 THEN 'PENTAVALENTE ATRASADA;' 
         ELSE '' 
     END ||
     CASE 
-        WHEN COALESCE(hv.max_dose_vip, 0) < 3 THEN ' VIP POLIO ATRASADA;' 
+        WHEN COALESCE(hv.doses_vip, 0) < 3 THEN ' VIP POLIO ATRASADA;' 
         ELSE '' 
     END ||
     CASE 
-        WHEN AGE(CURRENT_DATE, ca.dt_nascimento) >= INTERVAL '12 months' AND COALESCE(hv.max_dose_scr, 0) < 1 THEN ' TRÍPLICE VIRAL ATRASADA;' 
+        WHEN AGE(CURRENT_DATE, ca.dt_nascimento) >= INTERVAL '12 months' AND COALESCE(hv.doses_scr, 0) < 1 THEN ' TRÍPLICE VIRAL ATRASADA;' 
         ELSE '' 
     END AS pendencias_vacinais
 FROM criancas_alvo ca
 LEFT JOIN historico_vacinal hv ON hv.co_fat_cidadao_pec = ca.co_seq_fat_cidadao_pec
 LEFT JOIN tb_dim_equipe eq ON eq.co_seq_dim_equipe = ca.co_dim_equipe_vinc
-WHERE COALESCE(hv.max_dose_penta, 0) < 3 
-   OR COALESCE(hv.max_dose_vip, 0) < 3
-   OR (AGE(CURRENT_DATE, ca.dt_nascimento) >= INTERVAL '12 months' AND COALESCE(hv.max_dose_scr, 0) < 1)
+WHERE COALESCE(hv.doses_penta, 0) < 3 
+   OR COALESCE(hv.doses_vip, 0) < 3
+   OR (AGE(CURRENT_DATE, ca.dt_nascimento) >= INTERVAL '12 months' AND COALESCE(hv.doses_scr, 0) < 1)
 ORDER BY eq.no_equipe, ca.nu_micro_area, ca.dt_nascimento DESC;

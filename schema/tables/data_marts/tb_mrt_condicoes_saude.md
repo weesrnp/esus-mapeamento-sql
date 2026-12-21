@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 23
+Colunas: 29
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -29,3 +29,9 @@ Colunas: 23
 | 21 | `st_lookup_etl` | `integer` | não |  |
 | 22 | `ds_vigencia_bolsa_familia` | `character varying(6)` | não |  |
 | 23 | `dt_proxima_expiracao` | `date` | não |  |
+| 24 | `dt_ultimo_procedimento` | `date` | não |  |
+| 25 | `tp_ultimo_procedimento` | `character varying(12)` | não |  |
+| 26 | `dt_ultima_pratica_cuidado` | `date` | não |  |
+| 27 | `tp_ultima_pratica_cuidado` | `character varying(20)` | não |  |
+| 28 | `dt_penultima_pratica_cuidado` | `date` | não |  |
+| 29 | `tp_penultima_pratica_cuidado` | `character varying(20)` | não |  |

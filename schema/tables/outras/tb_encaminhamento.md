@@ -14,5 +14,5 @@ Colunas: 10
 | 6 | `co_cid10` | `bigint` | não | FK → tb_cid10 |
 | 7 | `co_ciap` | `bigint` | não | FK → tb_ciap |
 | 8 | `co_classificacao_risco_encam` | `bigint` | não | FK → tb_classificacao_risco_encam |
-| 11 | `ds_motivo_encaminhamento` | `text` | não |  |
-| 12 | `ds_observacao` | `text` | não |  |
+| 9 | `ds_motivo_encaminhamento` | `text` | não |  |
+| 10 | `ds_observacao` | `text` | não |  |

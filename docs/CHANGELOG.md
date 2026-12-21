@@ -1,5 +1,26 @@
 # Histórico de alterações
 
+## 2026-12-20 — PEC 6.0.2 (v3.0.0)
+
+O mapa e as consultas passam a acompanhar o PEC **6.0.2** (versão 6.0 do e-SUS Prontuário Clínico). As versões anteriores seguem disponíveis nas releases v2.0.0 (PEC 5.6.1) e v1.0.0 (PEC 5.5.28). Detalhes em [novidades-pec-6.0.2.md](novidades-pec-6.0.2.md).
+
+### Esquema
+- Extraído em modo somente leitura de uma instalação PostgreSQL 9.6 atualizada com o instalador oficial da 6.0.2: **1.214 tabelas** e **7 visões materializadas** (1.221 objetos), **11.057 colunas** e **1.721 chaves estrangeiras**.
+- Entraram **26 tabelas** promovidas ao esquema padrão: e-SUS Regulação (11), e-SUS SINAN (9), Mapa do Território (4) e numeração de receita SNCR (2). Nenhuma tabela foi removida.
+- `tb_ods_cidadaos_vinculados` ganhou `co_unico_domicilio` (5.6.2) e perdeu `co_fat_cidadao_pec` (5.6.4).
+- Oito data marts (`tb_mrt_*`) incorporaram os 19 campos novos e a remoção dos 5 campos descontinuados da 5.6.8; `tb_medicamento_catmat` ganhou `tp_receita_adendo` e `tb_receita_medicamento` ganhou `co_numeracao_receita_sncr`.
+
+### Consultas (correções de regra e integridade)
+- **C7 busca ativa nominal (`busca_ativa/02`) e CTE `mapa` em C3/C4/C5:** identidade resolvida de forma inequívoca — quando `tb_fat_cidadao_pec.co_cidadao` está preenchido, ele prevalece e o registro não é associado a outra pessoa por CPF/CNS conflitante; o fallback documental vale só quando `co_cidadao IS NULL` e sem ambiguidade.
+- **Vacinação nominal (`imunizacao/03`):** deixou de usar `MAX(co_seq_dim_dose_imunobiologico) < 3` e passou a conferir a presença distinta de `D1`, `D2` e `D3` (via `sg_dose_imunobiologico`) para pentavalente e VIP, e ao menos uma dose válida (`D1`, `D2`, `DU`, `D`) para tríplice viral.
+- **C5 nominal (`indicadores_cofinanciamento/12`):** `ORDER BY` determinístico na ODS, agregação sem subconsulta escalar (não aborta mais com erro `21000` nem oculta duplicidade quando um CPF aparece em dois `co_cidadao`) e prática C verificada por dia.
+- **C3, C4 e C5 por equipe (`indicadores_cofinanciamento/11`, `05`, `13`):** peso e altura agregados por pessoa e dia (`HAVING bool_or(...) AND bool_or(...)`, alinhado à regra 5.6.8+), contando dias distintos em vez de registros no C3 (PA e antropometria) e incluindo CID-10 `Z37` e `Z38` no puerpério do C3.
+- **Cabeçalhos:** corrigida a lista de tabelas de `busca_ativa/08` (`tb_fat_atd_ind_procedimentos` no lugar de `tb_fat_proced_atend`) e o campo `-- uso:` de `cadastro_e_territorio/04` (DDL em banco de apoio, não somente leitura).
+
+### Validação e documentação
+- Validado em duas camadas distintas: `EXPLAIN` (planejamento) no PostgreSQL 9.6 real da 6.0.2 (0 falhas) e execução sintética em PGlite com 8 cenários de regressão sobre o esquema 6.0.2.
+- Novo `novidades-pec-6.0.2.md`, duas armadilhas novas (20 e 21), README atualizado diferenciando os 39 SQLs analíticos dos 2 scripts DDL e descrevendo o C7 como busca ativa nominal da prática A.
+
 ## 2026-11-10 — PEC 5.6.1 (v2.0.0)
 
 O mapa e as consultas passam a acompanhar o PEC 5.6.1. A versão para a 5.5.28 fica na release v1.0.0. Detalhes das mudanças do banco em [novidades-pec-5.6.1.md](novidades-pec-5.6.1.md).

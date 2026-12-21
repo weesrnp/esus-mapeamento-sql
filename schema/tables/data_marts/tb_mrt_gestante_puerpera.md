@@ -17,7 +17,6 @@ Colunas: 29
 | 9 | `dt_dpp_ecografica` | `date` | não |  |
 | 10 | `nu_consultas_prim_12_sem` | `integer` | não |  |
 | 11 | `nu_consultas_pre_natal` | `integer` | não |  |
-| 12 | `nu_consultas_odonto` | `integer` | não |  |
 | 13 | `nu_consultas_puerperio` | `integer` | não |  |
 | 14 | `dt_ult_consulta_pre_natal` | `date` | não |  |
 | 15 | `dt_ult_consulta_puerperio` | `date` | não |  |
@@ -31,7 +30,8 @@ Colunas: 29
 | 23 | `st_hepatite_b_1_tri` | `integer` | não |  |
 | 24 | `st_hepatite_c_1_tri` | `integer` | não |  |
 | 25 | `nu_visitas_dom_pre_natal` | `integer` | não |  |
-| 26 | `nu_visitas_dom_puerperio` | `integer` | não |  |
 | 27 | `dt_proxima_expiracao` | `date` | não |  |
 | 28 | `dt_atualizacao` | `timestamp without time zone` | não |  |
 | 29 | `nu_idade_gestacional_desfecho` | `integer` | não |  |
+| 30 | `nu_visitas_puerperio_acs_tacs` | `integer` | não |  |
+| 31 | `nu_consultas_odonto_cd_tsb` | `integer` | não |  |

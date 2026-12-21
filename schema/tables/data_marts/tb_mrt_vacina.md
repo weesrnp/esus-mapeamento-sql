@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 9
+Colunas: 10
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -15,3 +15,4 @@ Colunas: 9
 | 7 | `no_imunobiologico` | `character varying(200)` | não |  |
 | 8 | `sg_imunobiologico` | `character varying(50)` | não |  |
 | 9 | `dt_proxima_expiracao` | `date` | não |  |
+| 10 | `nu_idade_gestacional_semanas` | `integer` | não |  |

@@ -2,7 +2,7 @@
 -- categoria: cadastro_e_territorio
 -- tabelas: -
 -- parametros: -
--- uso: somente leitura (SET default_transaction_read_only = on)
+-- uso: criar num banco ou esquema analítico próprio (DDL); nunca no banco de produção do PEC (não roda em sessão somente leitura)
 -- limitacoes: cria uma função (DDL): não roda em sessão somente leitura; rode num banco de apoio
 -- status: revisar (funcao utilitaria plpgsql; ddl nao executavel em sessao somente leitura)
 

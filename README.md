@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/img/capa.svg" alt="esus-mapeamento-sql: mapa do banco PostgreSQL do e-SUS APS PEC 5.6.1 e catálogo de consultas SQL" width="100%">
+  <img src="docs/img/capa.svg" alt="esus-mapeamento-sql: mapa do banco PostgreSQL do e-SUS APS PEC 6.0.2 e catálogo de consultas SQL" width="100%">
 </p>
 
 <p align="center">
-  <img alt="e-SUS APS PEC 5.6.1" src="https://img.shields.io/badge/e--SUS%20APS%20PEC-5.6.1-0a7d5a">
+  <img alt="e-SUS APS PEC 6.0.2" src="https://img.shields.io/badge/e--SUS%20APS%20PEC-6.0.2-0a7d5a">
   <img alt="PostgreSQL 9.6 a 16" src="https://img.shields.io/badge/PostgreSQL-9.6%20a%2016-336791?logo=postgresql&logoColor=white">
   <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white">
   <img alt="psycopg 3" src="https://img.shields.io/badge/psycopg-3-4a6390">
@@ -18,9 +18,9 @@ Pensado em quem trabalha com TI na saúde pública e mexe com o e-SUS PEC no dia
 
 O repositório tem duas partes. A primeira é um mapa de todas as tabelas do PEC, com o que cada coluna guarda e como as tabelas se ligam. A segunda são consultas SQL prontas para coisas que a gente faz o tempo todo na Atenção Primária: achar quem precisa de busca ativa, acompanhar a vacinação, arrumar o cadastro e calcular os indicadores que entram no repasse federal.
 
-Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco, e as consultas foram testadas no PostgreSQL 9.6 e no 16.
+Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco. As consultas passaram por `EXPLAIN` (planejamento) no PostgreSQL 9.6 da 6.0.2 e por execução sintética em banco descartável (PGlite) com cenários de regressão; isso verifica estrutura e regras selecionadas, mas não substitui a apuração oficial do SIAPS.
 
-**Versão do PEC:** o mapa e as consultas acompanham o PEC 5.6.1. Quem ainda está na 5.5.28 encontra a versão anterior na release [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0). O que mudou no banco entre as duas está em [`docs/novidades-pec-5.6.1.md`](docs/novidades-pec-5.6.1.md).
+**Versão do PEC:** o mapa e as consultas acompanham o **PEC 6.0.2** (versão 6.0 do e-SUS Prontuário Clínico). Quem ainda está na 5.6.1 encontra a versão anterior na release [v2.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v2.0.0), e quem está na 5.5.28 encontra a [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0). O que mudou no banco desde a 5.6.1 está em [`docs/novidades-pec-6.0.2.md`](docs/novidades-pec-6.0.2.md).
 
 ## Sumário
 
@@ -41,12 +41,12 @@ Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco, e as c
 
 | O quê | Quantos | Onde |
 |---|--:|---|
-| Tabelas do PEC 5.6.1 | 1.188 | [`schema/tables/`](schema/tables) |
+| Tabelas do PEC 6.0.2 | 1.214 | [`schema/tables/`](schema/tables) |
 | Visões materializadas (`mv_`) | 7 | [`schema/tables/visoes/`](schema/tables/visoes) |
-| Colunas descritas | 10.796 | [`schema/schema.json`](schema/schema.json) |
-| Chaves estrangeiras | 1.688 | [`schema/schema.json`](schema/schema.json) |
-| Consultas SQL | 41, em 5 categorias | [`sql/`](sql) |
-| Armadilhas do banco | 19 | [`docs/armadilhas.md`](docs/armadilhas.md) |
+| Colunas descritas | 11.057 | [`schema/schema.json`](schema/schema.json) |
+| Chaves estrangeiras | 1.721 | [`schema/schema.json`](schema/schema.json) |
+| Arquivos SQL (`39` consultas analíticas + `2` scripts DDL) | 41, em 5 categorias | [`sql/`](sql) |
+| Armadilhas do banco | 21 | [`docs/armadilhas.md`](docs/armadilhas.md) |
 | Nós e ligações no grafo | 158 e 538 | [`graph/`](graph) |
 | Testes automatizados | 15 | [`tests/`](tests) |
 
@@ -59,10 +59,10 @@ Cada tabela tem uma página só dela, com as colunas, o tipo de cada uma, se é 
 | [`indicadores_cofinanciamento`](sql/indicadores_cofinanciamento) | 12 | Cálculo dos indicadores do cofinanciamento federal da APS por equipe, e conferência pessoa a pessoa |
 | [`busca_ativa`](sql/busca_ativa) | 12 | Listas de quem está sem o acompanhamento que deveria ter: gestantes, hipertensos, diabéticos, preventivo do colo do útero, M-CHAT, Bolsa Família |
 | [`imunizacao`](sql/imunizacao) | 8 | Doses aplicadas, cobertura do esquema básico, vacina atrasada, abandono entre D1 e D3, lote perto de vencer, dose inválida |
-| [`cadastro_e_territorio`](sql/cadastro_e_territorio) | 7 | Cadastro individual vencido, CPF duplicado, visitas de ACS por desfecho, gente atendida sem cadastro no território, validação de CNS |
-| [`modelagem_dw`](sql/modelagem_dw) | 2 | Jeitos seguros de juntar tabelas no Data Warehouse do PEC e uma camada de staging |
+| [`cadastro_e_territorio`](sql/cadastro_e_territorio) | 7 (6 consultas + 1 DDL) | Cadastro individual vencido, CPF duplicado, visitas de ACS por desfecho, gente atendida sem cadastro no território e função DDL de validação de CNS |
+| [`modelagem_dw`](sql/modelagem_dw) | 2 (1 consulta + 1 DDL) | Padrão anti-fan-out para juntar subfatos do DW e script DDL de visões de staging |
 
-Os indicadores que já têm consulta própria são C1 (mais acesso), C3 (pré-natal), C4 (diabetes), C5 (hipertensão), C7 (preventivo do colo do útero), B3 (exodontia) e M1 (atendimentos da eMulti), além da dimensão cadastro do vínculo. Conferi as regras de C1, C3, C4, C7, B3, M1 e do vínculo com as notas metodológicas do Ministério da Saúde. A lista completa, com as tabelas e os parâmetros de cada consulta, está em [`docs/indice_consultas.md`](docs/indice_consultas.md).
+Os indicadores com consulta agregada ou nominal neste catálogo são C1 (mais acesso), C3 (pré-natal), C4 (diabetes), C5 (hipertensão), B3 (exodontia) e M1 (atendimentos da eMulti), além da dimensão cadastro do vínculo; para o **C7** há a **busca ativa nominal da prática A** (rastreamento do câncer do colo do útero — o repositório não contém cálculo agregado completo de C7). Conferi as regras com as notas metodológicas do Ministério da Saúde e o changelog do DW. A lista completa, com as tabelas e os parâmetros de cada arquivo, está em [`docs/indice_consultas.md`](docs/indice_consultas.md).
 
 Todo arquivo começa com um cabeçalho igual a este, e é dele que saem os índices e o grafo:
 
@@ -89,10 +89,10 @@ Separei as tabelas pelo prefixo e pelo papel que elas têm no banco:
 | [`fichas_cds`](schema/tables/fichas_cds) | 43 | Fichas da Coleta de Dados Simplificada (`tb_cds_*`) |
 | [`data_marts`](schema/tables/data_marts) | 9 | Marts por linha de cuidado que o próprio PEC calcula (`tb_mrt_*`, desde a 5.5.32) |
 | [`cadastro_e_territorio`](schema/tables/cadastro_e_territorio) | 12 | Cidadão, domicílio e vínculo com a equipe (`tb_ods_cidadaos_vinculados`) |
-| [`outras`](schema/tables/outras) | 443 | O resto das tabelas `tb_` do prontuário |
-| [`relacionamentos`](schema/tables/relacionamentos) | 89 | Tabelas de ligação (`rl_`) |
+| [`outras`](schema/tables/outras) | 460 | O resto das tabelas `tb_` do prontuário (inclui e-SUS Regulação, SINAN, Mapa do Território e SNCR na 6.0.2) |
+| [`relacionamentos`](schema/tables/relacionamentos) | 90 | Tabelas de ligação (`rl_`) |
 | [`log_revisoes`](schema/tables/log_revisoes) | 256 | Histórico de alterações dos registros (`tl_`, Envers) |
-| [`auditoria`](schema/tables/auditoria) | 194 | Trilha de auditoria gravada por trigger (`ta_`) |
+| [`auditoria`](schema/tables/auditoria) | 202 | Trilha de auditoria gravada por trigger (`ta_`) |
 | [`visoes`](schema/tables/visoes) | 7 | Visões materializadas (`mv_`) |
 
 Só entram os prefixos que vêm de fábrica no PEC (`tb_`, `tl_`, `ta_`, `rl_`, `mv_`). Visões que alguém criou numa instalação, como `stg_*` e `vw_*`, ficam de fora, porque o mapa é do sistema e não de um município. O índice completo está em [`docs/indice_tabelas.md`](docs/indice_tabelas.md).
@@ -228,17 +228,18 @@ O script procura CPF, CNS, IP, senha, caminho de pasta do seu computador e códi
 
 ## O que você precisa saber antes de usar
 
-- O mapa é da versão 5.6.1 do PEC. Em outras versões pode faltar ou sobrar tabela e coluna, então rode o `extract_schema.py` e o `validate_sql.py` no seu banco antes de confiar numa consulta. Na 5.5.28 e anteriores, a tabela de vinculados ainda se chama `tb_acomp_cidadaos_vinculados`: use a release [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0).
+- O mapa é da versão **6.0.2** do PEC. Em outras versões pode faltar ou sobrar tabela e coluna, então rode o `extract_schema.py` e o `validate_sql.py` no seu banco antes de confiar numa consulta. Para o PEC 5.6.1, use a release [v2.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v2.0.0). Em instalações 5.5.28 onde a tabela de vinculados ainda se chama `tb_acomp_cidadaos_vinculados` (renomeada na migração 5.5.32), use a release [v1.0.0](https://github.com/weesrnp/esus-mapeamento-sql/releases/tag/v1.0.0) e confira o catálogo da sua instalação.
+- **SQL analítico × DDL:** 39 arquivos são consultas `SELECT` somente leitura e **2 arquivos são scripts DDL** que criam objetos: [`cadastro_e_territorio/04_funcao_pl_pgsql_no_postgresql.sql`](sql/cadastro_e_territorio/04_funcao_pl_pgsql_no_postgresql.sql) (cria a função `fn_validar_cns`, marcado como `status: revisar`) e [`modelagem_dw/04_ddl_da_camada_staging_postgresql.sql`](sql/modelagem_dw/04_ddl_da_camada_staging_postgresql.sql) (cria duas visões de staging). Execute esses dois apenas em um banco ou esquema analítico separado, nunca no banco de produção do PEC.
 - Alguns códigos mudam de uma versão para outra, como tipo de atendimento, desfecho de visita e motivo de saída do cadastro. Por isso as consultas buscam esses valores pela descrição, mas vale conferir na sua instalação.
-- A consulta [`04_funcao_pl_pgsql_no_postgresql.sql`](sql/cadastro_e_territorio/04_funcao_pl_pgsql_no_postgresql.sql) cria a função `fn_validar_cns`. Como ela cria um objeto no banco, não roda em modo somente leitura e está marcada como `status: revisar`. Use num banco de apoio.
-- Os indicadores daqui servem para acompanhar e conferir os números localmente. O resultado que vale é o que o Ministério da Saúde publica com os dados enviados ao SISAB.
+- **Limites da validação:** o `scripts/validate_sql.py` executa `EXPLAIN` (sem `ANALYZE`), comprovando sintaxe, tabelas, colunas e plano no banco real, mas sem ler linhas de resultado. A conferência das regras de negócio foi complementada com casos sintéticos em PGlite sobre o esquema 6.0.2. Os indicadores daqui servem para acompanhar e conferir números localmente; o resultado oficial é o publicado pelo Ministério da Saúde no SIAPS/SISAB.
 
 ## Mais documentação
 
 - [Índice de consultas](docs/indice_consultas.md): título, indicador, tabelas e parâmetros de cada SQL
-- [Índice de tabelas](docs/indice_tabelas.md): as 1.195 páginas do esquema, por grupo
-- [O que muda no banco com o PEC 5.6.1](docs/novidades-pec-5.6.1.md): tabela renomeada, tabelas apagadas, a fato unificada de problemas e os novos data marts
-- [Armadilhas do banco](docs/armadilhas.md): 19 coisas que costumam dar número errado, como data guardada como número inteiro, linhas que se multiplicam ao juntar subfatos e a mesma pessoa aparecendo várias vezes no DW
+- [Índice de tabelas](docs/indice_tabelas.md): as 1.221 páginas do esquema, por grupo
+- [O que muda no banco com o PEC 6.0.2](docs/novidades-pec-6.0.2.md): remoção de `co_fat_cidadao_pec` da ODS, mudanças nos data marts, novas tabelas (e-SUS Regulação, SINAN, Mapa do Território, SNCR) e novidades da 6.0
+- [O que muda no banco com o PEC 5.6.1](docs/novidades-pec-5.6.1.md): tabela renomeada, tabelas apagadas, fato unificada de problemas e os data marts iniciais
+- [Armadilhas do banco](docs/armadilhas.md): 21 coisas que costumam dar número errado, como data guardada como número inteiro, linhas que se multiplicam ao juntar subfatos, ausência de `co_fat_cidadao_pec` na ODS e peso/altura separados no mesmo dia
 - [Histórico de alterações](docs/CHANGELOG.md)
 
 ## Licença

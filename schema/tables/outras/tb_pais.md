@@ -15,4 +15,4 @@ Colunas: 8
 | 7 | `co_pais_cadsus` | `character varying(3)` | não |  |
 | 8 | `st_ativo` | `integer` | não |  |
 
-Referenciada por: `tb_cds_aval_elegibilidade`, `tb_cds_cad_individual`, `tb_cidadao`, `tb_uf`
+Referenciada por: `tb_cds_aval_elegibilidade`, `tb_cds_cad_individual`, `tb_cidadao`, `tb_pais_sinan`, `tb_uf`

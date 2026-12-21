@@ -16,5 +16,5 @@ Colunas: 12
 | 8 | `co_cid10` | `bigint` | não |  |
 | 9 | `co_ciap` | `bigint` | não |  |
 | 10 | `co_classificacao_risco_encam` | `bigint` | não |  |
-| 13 | `ds_motivo_encaminhamento` | `text` | não |  |
-| 14 | `ds_observacao` | `text` | não |  |
+| 11 | `ds_motivo_encaminhamento` | `text` | não |  |
+| 12 | `ds_observacao` | `text` | não |  |

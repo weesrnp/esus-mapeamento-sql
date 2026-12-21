@@ -26,18 +26,18 @@ Colunas: 35
 | 18 | `co_dim_tipo_origem_dado_transp` | `bigint` | não | FK → tb_dim_tipo_origem_dado_transp |
 | 19 | `st_viajante` | `integer` | não |  |
 | 20 | `st_comunicante_hanseniase` | `integer` | não |  |
-| 23 | `ds_filtro_imunobiologico` | `character varying(4000)` | não |  |
-| 24 | `ds_filtro_estrategia_vacinacao` | `character varying(4000)` | não |  |
-| 25 | `ds_filtro_dose_imunobiologico` | `character varying(4000)` | não |  |
-| 26 | `ds_filtro_lote` | `character varying(4000)` | não |  |
-| 27 | `ds_filtro_fabricante` | `character varying(4000)` | não |  |
-| 28 | `nu_uuid_dado_transp` | `character varying(92)` | não |  |
-| 29 | `co_dim_cds_tipo_origem` | `bigint` | não | FK → tb_dim_tipo_origem |
-| 30 | `co_fat_cidadao_pec` | `bigint` | não | FK → tb_fat_cidadao_pec |
-| 31 | `dt_inicial_atendimento` | `timestamp with time zone` | não |  |
-| 32 | `dt_final_atendimento` | `timestamp with time zone` | não |  |
-| 33 | `nu_cpf_cidadao` | `character varying(11)` | não |  |
-| 34 | `ds_filtro_grupo_atendimento` | `character varying(4000)` | não |  |
-| 35 | `co_dim_condicao_maternal` | `bigint` | não | FK → tb_dim_condicao_maternal |
-| 36 | `co_dim_just_nao_possui_cpf` | `bigint` | não | FK → tb_dim_just_nao_possui_cpf |
-| 37 | `st_nao_possui_cpf` | `integer` | não |  |
+| 21 | `ds_filtro_imunobiologico` | `character varying(4000)` | não |  |
+| 22 | `ds_filtro_estrategia_vacinacao` | `character varying(4000)` | não |  |
+| 23 | `ds_filtro_dose_imunobiologico` | `character varying(4000)` | não |  |
+| 24 | `ds_filtro_lote` | `character varying(4000)` | não |  |
+| 25 | `ds_filtro_fabricante` | `character varying(4000)` | não |  |
+| 26 | `nu_uuid_dado_transp` | `character varying(92)` | não |  |
+| 27 | `co_dim_cds_tipo_origem` | `bigint` | não | FK → tb_dim_tipo_origem |
+| 28 | `co_fat_cidadao_pec` | `bigint` | não | FK → tb_fat_cidadao_pec |
+| 29 | `dt_inicial_atendimento` | `timestamp with time zone` | não |  |
+| 30 | `dt_final_atendimento` | `timestamp with time zone` | não |  |
+| 31 | `nu_cpf_cidadao` | `character varying(11)` | não |  |
+| 32 | `ds_filtro_grupo_atendimento` | `character varying(4000)` | não |  |
+| 33 | `co_dim_condicao_maternal` | `bigint` | não | FK → tb_dim_condicao_maternal |
+| 34 | `co_dim_just_nao_possui_cpf` | `bigint` | não | FK → tb_dim_just_nao_possui_cpf |
+| 35 | `st_nao_possui_cpf` | `integer` | não |  |

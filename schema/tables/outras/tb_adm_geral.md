@@ -7,4 +7,4 @@ Colunas: 2
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
 | 1 | `co_ator_papel` | `bigint` | sim | PK |
-| 3 | `st_instalacao_terminada` | `integer` | não |  |
+| 2 | `st_instalacao_terminada` | `integer` | não |  |

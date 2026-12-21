@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 23
+Colunas: 24
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -29,3 +29,4 @@ Colunas: 23
 | 21 | `dt_ultima_visita_dom_idoso` | `date` | não |  |
 | 22 | `dt_proxima_expiracao` | `date` | não |  |
 | 23 | `dt_atualizacao` | `timestamp without time zone` | não |  |
+| 24 | `dt_ultima_consulta` | `date` | não |  |

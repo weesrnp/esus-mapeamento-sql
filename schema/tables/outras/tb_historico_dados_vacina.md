@@ -11,4 +11,4 @@ Colunas: 6
 | 3 | `ds_vacina_nome_sigla` | `text` | não |  |
 | 4 | `st_viajante` | `integer` | não |  |
 | 5 | `st_comunicante_hanseniase` | `integer` | não |  |
-| 8 | `no_condicao_maternal` | `character varying(20)` | não |  |
+| 6 | `no_condicao_maternal` | `character varying(20)` | não |  |

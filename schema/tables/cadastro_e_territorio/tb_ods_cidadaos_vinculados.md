@@ -64,4 +64,4 @@ Colunas: 59
 | 56 | `no_dsei_domicilio` | `character varying(255)` | não |  |
 | 57 | `no_polo_base_domicilio` | `character varying(100)` | não |  |
 | 58 | `no_aldeia_domicilio` | `character varying(100)` | não |  |
-| 59 | `co_fat_cidadao_pec` | `bigint` | não |  |
+| 61 | `co_unico_domicilio` | `character varying(96)` | não |  |

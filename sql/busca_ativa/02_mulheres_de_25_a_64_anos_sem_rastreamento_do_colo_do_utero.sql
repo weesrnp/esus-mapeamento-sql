@@ -29,10 +29,21 @@ vinc AS (
            OR (lower(v.no_sexo_cidadao) LIKE 'm%' AND lower(v.tp_identidade_genero_cidadao) ~ 'homem.*trans'))
     ORDER BY v.co_cidadao, v.dt_ultima_atualizacao_cidadao DESC NULLS LAST
 ),
-mapa AS (
-    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao = v.co_cidadao
-    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON v.cns IS NOT NULL AND f.nu_cns = v.cns
-    UNION SELECT f.co_seq_fat_cidadao_pec, v.co_cidadao FROM tb_fat_cidadao_pec f JOIN vinc v ON v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+mapa_doc AS (             -- fallback por CNS/CPF somente quando o registro do DW não tem co_cidadao
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
+    FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cns IS NOT NULL AND f.nu_cns = v.cns
+    UNION
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
+    FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao IS NULL AND v.cpf IS NOT NULL AND f.nu_cpf_cidadao = v.cpf
+),
+mapa AS (                 -- identidade inequívoca: co_cidadao prevalece; fallback documental só sem conflito
+    SELECT f.co_seq_fat_cidadao_pec AS id, v.co_cidadao
+    FROM tb_fat_cidadao_pec f JOIN vinc v ON f.co_cidadao = v.co_cidadao
+    UNION
+    SELECT id, min(co_cidadao) AS co_cidadao
+    FROM mapa_doc
+    GROUP BY id
+    HAVING count(DISTINCT co_cidadao) = 1
 ),
 exame AS (                -- procedimento em atendimento individual (avaliado ou solicitado) e em ficha de procedimentos
     SELECT m.co_cidadao, p.co_dim_tempo, d.co_proced

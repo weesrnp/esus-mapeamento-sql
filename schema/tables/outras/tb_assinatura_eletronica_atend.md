@@ -10,4 +10,4 @@ Colunas: 5
 | 2 | `bl_arquivo_assinado` | `bytea` | não |  |
 | 3 | `dt_assinatura` | `timestamp with time zone` | sim |  |
 | 4 | `st_assinatura` | `bigint` | sim | FK → tb_status_assinatura |
-| 6 | `co_atend_prof` | `bigint` | sim | FK → tb_atend_prof |
+| 5 | `co_atend_prof` | `bigint` | sim | FK → tb_atend_prof |

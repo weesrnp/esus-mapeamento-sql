@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: data_marts  
-Colunas: 10
+Colunas: 11
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -16,3 +16,4 @@ Colunas: 10
 | 8 | `nu_medicoes_pa_36_meses` | `integer` | não |  |
 | 9 | `dt_proxima_expiracao` | `date` | não |  |
 | 10 | `dt_atualizacao` | `timestamp without time zone` | não |  |
+| 11 | `dt_ultima_medicao_peso_altura` | `date` | não |  |

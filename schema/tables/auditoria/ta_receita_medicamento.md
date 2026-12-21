@@ -2,7 +2,7 @@
 
 Tipo: tabela  
 Grupo: auditoria  
-Colunas: 36
+Colunas: 37
 
 | # | Coluna | Tipo | Obrigatória | Chave |
 |--:|---|---|:-:|---|
@@ -42,3 +42,4 @@ Colunas: 36
 | 34 | `co_receita_uso_continuo_grupo` | `bigint` | não |  |
 | 35 | `co_cid10` | `bigint` | não |  |
 | 36 | `co_ciap` | `bigint` | não |  |
+| 37 | `co_numeracao_receita_sncr` | `bigint` | não |  |

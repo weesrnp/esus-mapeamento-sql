@@ -18,14 +18,14 @@ Colunas: 21
 | 10 | `dt_saida` | `timestamp without time zone` | não |  |
 | 11 | `dt_ultima_visita` | `timestamp without time zone` | não |  |
 | 12 | `dt_proxima_visita` | `timestamp without time zone` | não |  |
-| 14 | `co_prontuario` | `bigint` | não | FK → tb_prontuario |
-| 15 | `co_cid10_secundario_2` | `bigint` | não | FK → tb_cid10 |
-| 16 | `dt_reg_obito` | `timestamp with time zone` | não |  |
-| 17 | `st_cidadao_sincronizado` | `integer` | não |  |
-| 18 | `st_dt_saida_restaurada` | `integer` | não |  |
-| 19 | `st_dt_saida_futura` | `integer` | não |  |
-| 20 | `nu_documento_obito` | `character varying(16)` | não |  |
-| 21 | `co_unico_ad_cidadao_obito` | `bigint` | não |  |
-| 22 | `co_unico_ad_cidadao` | `bigint` | não |  |
+| 13 | `co_prontuario` | `bigint` | não | FK → tb_prontuario |
+| 14 | `co_cid10_secundario_2` | `bigint` | não | FK → tb_cid10 |
+| 15 | `dt_reg_obito` | `timestamp with time zone` | não |  |
+| 16 | `st_cidadao_sincronizado` | `integer` | não |  |
+| 17 | `st_dt_saida_restaurada` | `integer` | não |  |
+| 18 | `st_dt_saida_futura` | `integer` | não |  |
+| 19 | `nu_documento_obito` | `character varying(16)` | não |  |
+| 20 | `co_unico_ad_cidadao_obito` | `bigint` | não |  |
+| 21 | `co_unico_ad_cidadao` | `bigint` | não |  |
 
 Referenciada por: `tb_ad_questao`

@@ -11,5 +11,5 @@ Colunas: 7
 | 3 | `dt_auditoria` | `timestamp without time zone` | sim |  |
 | 4 | `co_seq_atend_obs` | `bigint` | não |  |
 | 5 | `co_atend_prof_iniciador` | `bigint` | não |  |
-| 7 | `st_finalizado` | `integer` | não |  |
-| 8 | `co_atend_prof_finalizador` | `bigint` | não |  |
+| 6 | `st_finalizado` | `integer` | não |  |
+| 7 | `co_atend_prof_finalizador` | `bigint` | não |  |

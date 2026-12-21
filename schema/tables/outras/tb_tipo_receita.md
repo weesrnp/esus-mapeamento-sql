@@ -10,4 +10,4 @@ Colunas: 3
 | 2 | `no_tipo_receita` | `character varying(100)` | sim |  |
 | 3 | `no_identificador` | `character varying(100)` | sim |  |
 
-Referenciada por: `tb_lista_medicamento`, `tb_receita_medicamento`
+Referenciada por: `tb_lista_medicamento`, `tb_medicamento_catmat`, `tb_numeracao_receita_sncr`, `tb_receita_medicamento`

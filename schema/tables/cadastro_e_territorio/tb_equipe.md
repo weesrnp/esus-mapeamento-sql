@@ -17,4 +17,4 @@ Colunas: 10
 | 9 | `no_equipe_filtro` | `character varying(255)` | não |  |
 | 10 | `co_unico_equipe` | `character varying(255)` | não |  |
 
-Referenciada por: `tb_ad_cidadao`, `tb_atend`, `tb_config_atend_domiciliar`, `tb_cuidado_compartilhado`, `tb_estagio`, `tb_lista_espera`, `tb_lotacao`, `tb_vinculacao_equipes`
+Referenciada por: `tb_ad_cidadao`, `tb_atend`, `tb_config_atend_domiciliar`, `tb_cuidado_compartilhado`, `tb_estagio`, `tb_lista_espera`, `tb_lotacao`, `tb_poligono_territorio`, `tb_vinculacao_equipes`

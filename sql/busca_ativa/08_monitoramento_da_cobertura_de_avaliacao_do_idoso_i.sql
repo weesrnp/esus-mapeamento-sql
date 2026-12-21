@@ -1,6 +1,6 @@
 -- titulo: Monitoramento da Cobertura de Avaliação do Idoso (Indicador VII ProAPS)
 -- categoria: busca_ativa
--- tabelas: tb_dim_ciap, tb_dim_procedimento, tb_fat_atd_ind_problemas, tb_fat_atendimento_individual, tb_fat_cidadao_pec, tb_fat_proced_atend
+-- tabelas: tb_dim_ciap, tb_dim_procedimento, tb_fat_atd_ind_problemas, tb_fat_atd_ind_procedimentos, tb_fat_atendimento_individual, tb_fat_cidadao_pec
 -- parametros: -
 -- uso: somente leitura (SET default_transaction_read_only = on)
 -- limitacoes: denominador sem deduplicar pessoa nem vínculo à equipe; códigos de avaliação multidimensional a conferir no SIGTAP
