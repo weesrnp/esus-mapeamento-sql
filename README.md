@@ -48,7 +48,7 @@ Nenhum dado de paciente foi usado. O mapa saiu só da estrutura do banco. As con
 | Arquivos SQL (`39` consultas analíticas + `2` scripts DDL) | 41, em 5 categorias | [`sql/`](sql) |
 | Armadilhas do banco | 21 | [`docs/armadilhas.md`](docs/armadilhas.md) |
 | Nós e ligações no grafo | 158 e 538 | [`graph/`](graph) |
-| Testes automatizados (`unittest` + bateria sintética PGlite) | 15 + 17 | [`tests/`](tests) |
+| Testes automatizados (`unittest` + bateria sintética PGlite) | 17 + 17 | [`tests/`](tests) |
 
 Cada tabela tem uma página só dela, com as colunas, o tipo de cada uma, se é obrigatória, qual é a chave primária e para qual tabela cada chave estrangeira aponta. Os índices da pasta [`docs/`](docs) são montados a partir dos próprios arquivos, então estão sempre batendo com o que tem no repositório.
 
@@ -131,6 +131,7 @@ esus-mapeamento-sql/
 ├── docs/                    índices, armadilhas, histórico e imagens
 ├── scripts/
 │   ├── extract_schema.py    tira a estrutura do banco
+│   ├── diff_schema.py       compara duas versões do schema.json
 │   ├── harvest_sql.py       junta consultas a partir de notas em Markdown
 │   ├── validate_sql.py      testa todas as consultas com EXPLAIN
 │   ├── build_graph.py       monta o grafo, o visualizador e os índices
@@ -179,7 +180,10 @@ $env:PGUSER="usuario_leitura"; $env:PGPASSWORD="..."
 .venv\Scripts\python.exe scripts\extract_schema.py   # lê só a estrutura do banco
 .venv\Scripts\python.exe scripts\build_graph.py      # grafo, visualizador e índices
 .venv\Scripts\python.exe scripts\validate_sql.py     # EXPLAIN em cada consulta, sem ler dados
+.venv\Scripts\python.exe scripts\diff_schema.py schema_anterior.json schema\schema.json --exit-code
 ```
+
+O `diff_schema.py` compara dois `schema.json` (sem banco), gera resumo em Markdown ou JSON (`--format json`) e lista tabelas/colunas removidas e mudanças de tipo, obrigatoriedade, PK e FK.
 
 O validador abre a conexão em modo somente leitura, com limite de 30 segundos por comando, e mostra se cada arquivo passou. Se quiser guardar o resultado, use `--report relatorio.json` ou `--report-md relatorio.md`. Para testar uma consulta só, use `--file`.
 

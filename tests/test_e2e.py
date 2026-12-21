@@ -406,5 +406,114 @@ class TestPublicacao(unittest.TestCase):
         )
 
 
+class TestDiffSchema(unittest.TestCase):
+    """Comparador de versões do esquema (scripts/diff_schema.py)."""
+
+    def _run_diff(self, old: list[dict], new: list[dict], extra_args: list[str]) -> subprocess.CompletedProcess:
+        script = PROJECT_ROOT / "scripts" / "diff_schema.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            p_old = Path(tmp) / "old.json"
+            p_new = Path(tmp) / "new.json"
+            p_old.write_text(json.dumps(old, ensure_ascii=False), encoding="utf-8")
+            p_new.write_text(json.dumps(new, ensure_ascii=False), encoding="utf-8")
+            return subprocess.run(
+                [PYTHON_EXE, str(script), str(p_old), str(p_new), *extra_args],
+                cwd=str(PROJECT_ROOT),
+                capture_output=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+
+    def test_diff_schema_detects_all_changes(self) -> None:
+        old = [
+            {
+                "nome": "tb_removida",
+                "tipo": "tabela",
+                "grupo": "outras",
+                "colunas": [{"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True}],
+                "pk": ["id"],
+                "fk": [],
+            },
+            {
+                "nome": "tb_alterada",
+                "tipo": "tabela",
+                "grupo": "fatos",
+                "colunas": [
+                    {"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True},
+                    {"n": 2, "nome": "col_velha", "tipo": "text", "obrigatoria": False},
+                    {"n": 3, "nome": "col_tipo", "tipo": "integer", "obrigatoria": False},
+                ],
+                "pk": ["id"],
+                "fk": [{"colunas": ["col_tipo"], "ref_tabela": "tb_ref", "ref_colunas": ["id"]}],
+            },
+        ]
+        new = [
+            {
+                "nome": "tb_nova",
+                "tipo": "tabela",
+                "grupo": "outras",
+                "colunas": [{"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True}],
+                "pk": ["id"],
+                "fk": [],
+            },
+            {
+                "nome": "tb_alterada",
+                "tipo": "tabela",
+                "grupo": "fatos",
+                "colunas": [
+                    {"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True},
+                    {"n": 2, "nome": "col_nova", "tipo": "text", "obrigatoria": True},
+                    {"n": 3, "nome": "col_tipo", "tipo": "bigint", "obrigatoria": True},
+                ],
+                "pk": ["id"],
+                "fk": [{"colunas": ["col_nova"], "ref_tabela": "tb_ref2", "ref_colunas": ["id"]}],
+            },
+        ]
+        res = self._run_diff(old, new, ["--format", "json", "--exit-code"])
+        self.assertEqual(res.returncode, 1)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["resumo"]["quebras_potenciais"])
+        self.assertEqual([t["nome"] for t in data["tabelas_adicionadas"]], ["tb_nova"])
+        self.assertEqual([t["nome"] for t in data["tabelas_removidas"]], ["tb_removida"])
+        alt = data["colunas_alteradas"][0]
+        self.assertEqual(alt["adicionadas"], ["col_nova"])
+        self.assertEqual(alt["removidas"], ["col_velha"])
+        self.assertEqual(alt["tipo_alterado"][0]["depois"], "bigint")
+        self.assertEqual(alt["obrigatoriedade_alterada"][0]["coluna"], "col_tipo")
+        ch = data["chaves_alteradas"][0]
+        self.assertEqual(ch["fk_adicionadas"][0]["ref_tabela"], "tb_ref2")
+        self.assertEqual(ch["fk_removidas"][0]["ref_tabela"], "tb_ref")
+
+    def test_diff_schema_markdown_and_non_breaking_exit_zero(self) -> None:
+        old = [
+            {
+                "nome": "tb_base",
+                "tipo": "tabela",
+                "grupo": "outras",
+                "colunas": [{"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True}],
+                "pk": ["id"],
+                "fk": [],
+            }
+        ]
+        new = [
+            {
+                "nome": "tb_base",
+                "tipo": "tabela",
+                "grupo": "outras",
+                "colunas": [
+                    {"n": 1, "nome": "id", "tipo": "bigint", "obrigatoria": True},
+                    {"n": 2, "nome": "extra", "tipo": "text", "obrigatoria": False},
+                ],
+                "pk": ["id"],
+                "fk": [],
+            }
+        ]
+        res = self._run_diff(old, new, ["--de-label", "5.6.1", "--para-label", "6.0.2", "--exit-code"])
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("# Diff do esquema: 5.6.1 → 6.0.2", res.stdout)
+        self.assertIn("Nenhuma quebra potencial detectada.", res.stdout)
+        self.assertIn("`extra`", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

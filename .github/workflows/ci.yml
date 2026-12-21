@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias Python
+        run: pip install -r requirements.txt
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/pglite/package-lock.json
+
+      - name: Auditoria de publicacao
+        run: python scripts/audit_publicacao.py
+
+      - name: Testes unitarios e de consistencia
+        run: python -m unittest discover -s tests -v
+
+      - name: Bateria sintetica PGlite
+        run: |
+          python tests/pglite/prepare.py
+          npm ci --prefix tests/pglite --ignore-scripts --no-audit --no-fund
+          node tests/pglite/check.mjs
+          node tests/pglite/fixtures.mjs
